@@ -1,0 +1,309 @@
+---
+const { fotos = [] } = Astro.props;
+const categorias = ["Todas", ...new Set(fotos.map((f) => f.categoria))];
+---
+
+<div class="gallery-wrapper">
+  <div class="filter-bar" role="group" aria-label="Filtrar fotografías por categoría">
+    {categorias.map((cat, idx) => (
+      <button
+        type="button"
+        class:list={["filter-btn", { active: idx === 0 }]}
+        data-filter={cat}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="photo-grid" id="photoGrid">
+    {fotos.map((foto, index) => (
+      <figure
+        class="photo-card reveal"
+        data-category={foto.categoria}
+        data-index={index}
+        data-src={foto.src}
+        data-title={foto.titulo}
+        data-desc={foto.descripcion}
+        data-meta={`${foto.categoria} · ${foto.fecha}`}
+      >
+        <img src={foto.src} alt={foto.titulo} loading="lazy" />
+        <figcaption class="photo-overlay">
+          <span class="photo-cat">{foto.categoria}</span>
+          <h4>{foto.titulo}</h4>
+          <p>{foto.fecha}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<!-- Visor Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar imagen">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior">&#10094;</button>
+
+  <div class="lb-content">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption">
+      <span id="lbMeta"></span>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Foto siguiente">&#10095;</button>
+</div>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .filter-btn {
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--burgundy-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--burgundy);
+    color: #fff;
+    border-color: var(--burgundy);
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .photo-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    background: #1a0d10;
+  }
+
+  .photo-card.hidden {
+    display: none;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease, filter 0.35s ease;
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.75);
+  }
+
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(35, 6, 12, 0.92), transparent 60%);
+    color: #fff;
+    opacity: 0.95;
+  }
+
+  .photo-cat {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .photo-overlay h4 {
+    color: #fff;
+    font-size: 1.05rem;
+    margin: 0.25rem 0;
+  }
+
+  .photo-overlay p {
+    font-size: 0.82rem;
+    color: #e4d8c8;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(18, 6, 9, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .lightbox.open {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .lb-content {
+    max-width: 920px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .lb-content img {
+    max-height: 70vh;
+    width: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .lb-caption {
+    margin-top: 1.1rem;
+    color: #fff;
+  }
+
+  .lb-caption span {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .lb-caption h3 {
+    color: #fff;
+    margin: 0.3rem 0;
+  }
+
+  .lb-caption p {
+    color: #ddd2c4;
+    max-width: 650px;
+    margin-inline: auto;
+    font-size: 0.95rem;
+  }
+
+  .lb-close,
+  .lb-nav {
+    position: fixed;
+    background: rgba(90, 18, 32, 0.85);
+    color: #fff;
+    border: 1px solid var(--gold);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease;
+  }
+
+  .lb-close:hover,
+  .lb-nav:hover {
+    background: var(--gold);
+    color: #1f1406;
+  }
+
+  .lb-close { top: 1.2rem; right: 1.2rem; }
+  .lb-prev { left: 1.2rem; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 1.2rem; top: 50%; transform: translateY(-50%); }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const cards = Array.from(document.querySelectorAll(".photo-card"));
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbMeta = document.getElementById("lbMeta");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbDesc = document.getElementById("lbDesc");
+  const lbClose = document.getElementById("lbClose");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+
+  let visibleCards = [...cards];
+  let currentIdx = 0;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const category = btn.getAttribute("data-filter");
+
+      cards.forEach((card) => {
+        const match = category === "Todas" || card.getAttribute("data-category") === category;
+        card.classList.toggle("hidden", !match);
+      });
+
+      visibleCards = cards.filter((c) => !c.classList.contains("hidden"));
+    });
+  });
+
+  function showPhoto(index) {
+    if (!visibleCards.length || !lightbox || !lbImg) return;
+    currentIdx = (index + visibleCards.length) % visibleCards.length;
+    const card = visibleCards[currentIdx];
+
+    lbImg.setAttribute("src", card.getAttribute("data-src") || "");
+    lbImg.setAttribute("alt", card.getAttribute("data-title") || "");
+    if (lbMeta) lbMeta.textContent = card.getAttribute("data-meta") || "";
+    if (lbTitle) lbTitle.textContent = card.getAttribute("data-title") || "";
+    if (lbDesc) lbDesc.textContent = card.getAttribute("data-desc") || "";
+
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox?.classList.remove("open");
+    lightbox?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const idx = visibleCards.indexOf(card);
+      if (idx !== -1) showPhoto(idx);
+    });
+  });
+
+  lbClose?.addEventListener("click", closeLightbox);
+  lbPrev?.addEventListener("click", () => showPhoto(currentIdx - 1));
+  lbNext?.addEventListener("click", () => showPhoto(currentIdx + 1));
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox?.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showPhoto(currentIdx - 1);
+    if (e.key === "ArrowRight") showPhoto(currentIdx + 1);
+  });
+</script>

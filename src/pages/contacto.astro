@@ -1,0 +1,509 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { IDENTIDAD, REDES_IOS } from "../data/misiones.js";
+
+const formasDeAyudar = [
+  {
+    titulo: "Voluntariado Misionero",
+    texto: "Acompáñanos en la preparación logística, visitas a comunidades y actividades con niños.",
+  },
+  {
+    titulo: "Regalos y Donaciones",
+    texto: "Aporta juguetes, ropa en buen estado, víveres o artículos para nuestras campañas navideñas.",
+  },
+  {
+    titulo: "Oración y Difusión",
+    texto: "Reza por las familias que visitamos y comparte nuestras redes para que más personas se sumen.",
+  },
+];
+---
+
+<Layout title="Súmate | Misioneros Luz de Cristo">
+  <section class="page-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <span class="eyebrow">Súmate a la Familia Misionera</span>
+      <h1>Lleva la Luz de Cristo Con Nosotros</h1>
+      <p>
+        {IDENTIDAD.lema} Escríbenos por nuestros canales oficiales o déjanos tus
+        datos para participar en las próximas campañas solidarias.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 formas de participar -->
+  <section class="ways-band">
+    <div class="container ways-grid">
+      {formasDeAyudar.map((way, idx) => (
+        <article class="way-card reveal">
+          <span class="way-num">0{idx + 1}</span>
+          <h3>{way.titulo}</h3>
+          <p>{way.texto}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Canales + Formulario -->
+  <section class="section contact-main">
+    <div class="container contact-grid">
+      <!-- Izquierda: Redes con estilo vidrio oscuro iOS -->
+      <div class="channels-panel reveal">
+        <span class="eyebrow">Canales Oficiales</span>
+        <h2>Escríbenos Directamente</h2>
+        <p class="panel-intro">
+          Nuestros canales activos están abiertos para coordinar donaciones,
+          voluntariado o invitaciones a nuevas comunidades.
+        </p>
+
+        <div class="channel-stack">
+          {REDES_IOS.map((red) =>
+            red.bloqueada ? (
+              <div class="ch-card is-locked" aria-disabled="true">
+                <div class="ch-icon locked" aria-hidden="true">
+                  {red.id === "instagram" && (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                    </svg>
+                  )}
+                  {red.id === "whatsapp" && (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.08.13.08.73-.16 1.41z" />
+                    </svg>
+                  )}
+                </div>
+
+                <div class="ch-body">
+                  <div class="ch-title-row">
+                    <strong>{red.nombre}</strong>
+                    <span class="lock-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                      Próximamente
+                    </span>
+                  </div>
+                  <p>{red.detalle}</p>
+                </div>
+              </div>
+            ) : (
+              <a
+                href={red.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ch-card"
+                style={`--brand: ${red.color}`}
+              >
+                <div class="ch-icon" aria-hidden="true">
+                  {red.id === "facebook" && (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" />
+                    </svg>
+                  )}
+                  {red.id === "tiktok" && (
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.29 6.29 0 0 0 1.81-4.44V8.81a8.26 8.26 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z" />
+                    </svg>
+                  )}
+                </div>
+
+                <div class="ch-body">
+                  <strong>{red.nombre}</strong>
+                  <span class="ch-user">{red.usuario}</span>
+                  <p>{red.detalle}</p>
+                </div>
+
+                <span class="ch-arrow" aria-hidden="true">↗</span>
+              </a>
+            )
+          )}
+        </div>
+      </div>
+
+      <!-- Derecha: Formulario Súmate -->
+      <div class="form-panel reveal">
+        <span class="eyebrow">Registro Misionero</span>
+        <h2>Quiero Sumarme</h2>
+        <p class="form-intro">
+          Completa el formulario y te responderemos para coordinar tu participación.
+        </p>
+
+        <form id="joinForm" class="join-form">
+          <div class="field-row">
+            <label>
+              Nombre completo
+              <input type="text" name="nombre" required placeholder="Ej. Lucía Paredes" />
+            </label>
+
+            <label>
+              Ciudad o región
+              <input type="text" name="ciudad" required placeholder="Ej. Lima / Ayacucho" />
+            </label>
+          </div>
+
+          <label>
+            Celular o correo de contacto
+            <input type="text" name="contacto" required placeholder="Ej. +51 999 000 111 o correo@ejemplo.com" />
+          </label>
+
+          <label>
+            ¿Cómo deseas ayudar?
+            <select name="participacion">
+              <option value="Voluntariado en misión">Quiero ir como voluntario a una misión</option>
+              <option value="Donación de regalos o víveres">Quiero donar regalos, ropa o víveres</option>
+              <option value="Proponer una comunidad">Quiero proponer una comunidad para visitar</option>
+              <option value="Información general">Consulta o intención de oración</option>
+            </select>
+          </label>
+
+          <label>
+            Cuéntanos un poco más
+            <textarea
+              name="mensaje"
+              rows="4"
+              required
+              placeholder="Ej. Me gustaría participar en la campaña navideña de este año..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary submit-btn">Enviar Solicitud</button>
+
+          <div id="formSuccess" class="success-box" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b050a 0%, #2c0812 100%);
+    color: #fff;
+    padding: 4.5rem 0 4rem;
+    text-align: center;
+    border-bottom: 2px solid rgba(198, 151, 73, 0.45);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(198, 151, 73, 0.24), transparent 70%);
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+  }
+
+  .page-hero h1 {
+    color: #fff;
+    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .page-hero p {
+    color: #ebe0d2;
+    font-size: 1.02rem;
+  }
+
+  /* 3 formas de ayudar */
+  .ways-band {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 2.6rem 0;
+  }
+
+  .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.3rem;
+  }
+
+  .way-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+  }
+
+  .way-num {
+    display: inline-block;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.45rem;
+  }
+
+  .way-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .way-card p {
+    font-size: 0.89rem;
+    color: var(--muted);
+  }
+
+  /* Grid principal */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .channels-panel {
+    background: linear-gradient(155deg, #27060e 0%, #160408 100%);
+    color: #fff;
+    padding: 2rem;
+    border-radius: 22px;
+    border: 1px solid rgba(198, 151, 73, 0.35);
+    box-shadow: 0 20px 44px rgba(32, 8, 14, 0.18);
+  }
+
+  .channels-panel h2 {
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .panel-intro {
+    color: #d9cbb9;
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .channel-stack {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .ch-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+
+  .ch-card:not(.is-locked):hover {
+    transform: translateX(4px);
+    border-color: var(--brand);
+  }
+
+  .ch-card.is-locked {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    opacity: 0.68;
+    cursor: not-allowed;
+  }
+
+  .ch-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--brand) 25%, rgba(255, 255, 255, 0.08));
+    border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.25));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .ch-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ch-icon.locked {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .ch-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ch-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .ch-body strong {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.98rem;
+    display: block;
+  }
+
+  .ch-user {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  .ch-body p {
+    font-size: 0.8rem;
+    color: #d4c6b5;
+    line-height: 1.38;
+  }
+
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .lock-pill svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .ch-arrow {
+    color: var(--gold-light);
+    font-size: 1.15rem;
+  }
+
+  /* Formulario */
+  .form-panel {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .form-panel h2 {
+    margin-bottom: 0.45rem;
+  }
+
+  .form-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .join-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .join-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--burgundy-dark);
+  }
+
+  .join-form input,
+  .join-form select,
+  .join-form textarea {
+    width: 100%;
+    padding: 0.78rem 0.95rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.94rem;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .join-form input:focus,
+  .join-form select:focus,
+  .join-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 151, 73, 0.2);
+  }
+
+  .submit-btn {
+    justify-self: start;
+    padding-inline: 2rem;
+  }
+
+  .success-box {
+    display: none;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    background: rgba(31, 122, 68, 0.1);
+    border: 1px solid rgba(31, 122, 68, 0.35);
+    color: #175c33;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .success-box.visible {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero { padding: 3.4rem 0 3rem; }
+    .field-row { grid-template-columns: 1fr; }
+    .channels-panel,
+    .form-panel { padding: 1.45rem; }
+    .ch-card.is-locked { display: none; }
+    .submit-btn { width: 100%; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("joinForm");
+  const successBox = document.getElementById("formSuccess");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!(form instanceof HTMLFormElement)) return;
+    const data = new FormData(form);
+    const nombre = data.get("nombre");
+    const participacion = data.get("participacion");
+
+    if (successBox) {
+      successBox.textContent = `¡Gracias, ${nombre}! Recibimos tu solicitud de "${participacion}". También puedes escribirnos directo por Facebook para coordinar más rápido.`;
+      successBox.classList.add("visible");
+    }
+    form.reset();
+  });
+</script>
