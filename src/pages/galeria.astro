@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import { POSTS_MISIONES, VIDEOS_MISION } from "../data/misiones.js";
 
-// Construimos el archivo fotográfico completo automáticamente desde Drive (verticales + horizontales)
 const todasLasFotos = POSTS_MISIONES.flatMap((post) => [
   ...post.horizontales.map((src, i) => ({
     src,
@@ -34,11 +33,10 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
       <span class="eyebrow">Memoria Visual · 2012 — 2025</span>
       <h1>Galería de Fotos y Videos</h1>
       <p>
-        Revive cada campaña navideña y viaje misionero. Filtra por año u orientación,
-        o cambia a la pestaña de videos para ver los registros audiovisuales.
+        Revive cada campaña navideña y viaje misionero. Filtra las fotografías por año
+        u orientación, o mira los 8 videos de nuestra misión en Pampa Julián (2024).
       </p>
 
-      <!-- Selector principal: Fotos vs Videos -->
       <div class="mode-switch" role="tablist" aria-label="Tipo de contenido">
         <button type="button" class="mode-btn active" data-tab="fotos" role="tab" aria-selected="true">
           Fotografías ({todasLasFotos.length})
@@ -53,14 +51,10 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
   <!-- PANEL 1: FOTOGRAFÍAS -->
   <section class="gallery-section section" id="panelFotos">
     <div class="container">
-      <div class="controls-bar">
+      <div class="controls-shell">
         <div class="filter-group" role="group" aria-label="Filtrar por año">
           {aniosDisponibles.map((anio, idx) => (
-            <button
-              type="button"
-              class:list={["chip-btn", { active: idx === 0 }]}
-              data-year={anio}
-            >
+            <button type="button" class:list={["chip-btn", { active: idx === 0 }]} data-year={anio}>
               {anio === "Todos" ? "Todos los años" : `Misión ${anio}`}
             </button>
           ))}
@@ -73,9 +67,7 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
         </div>
       </div>
 
-      <p class="result-count" id="resultCount">
-        Mostrando {todasLasFotos.length} fotografías
-      </p>
+      <p class="result-count" id="resultCount">Mostrando {todasLasFotos.length} fotografías</p>
 
       <div class="masonry-grid" id="galleryGrid">
         {todasLasFotos.map((foto, idx) => (
@@ -89,12 +81,8 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
             data-meta={`${foto.lugar} · Año ${foto.anio}`}
             data-desc={foto.descripcion}
           >
-            <img
-              src={foto.src}
-              alt={`${foto.titulo} - ${foto.etiqueta}`}
-              loading="lazy"
-              referrerpolicy="no-referrer"
-            />
+            <img src={foto.src} alt={`${foto.titulo} - ${foto.etiqueta}`} loading="lazy" referrerpolicy="no-referrer" />
+            <span class="zoom-badge" aria-hidden="true">⤢</span>
             <figcaption class="g-overlay">
               <span class="g-pill">Año {foto.anio}</span>
               <h4>{foto.titulo}</h4>
@@ -106,48 +94,57 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     </div>
   </section>
 
-  <!-- PANEL 2: VIDEOS DE MISIÓN (2024 PAMPA JULIÁN Y FUTUROS) -->
+  <!-- PANEL 2: VIDEOS (8 VIDEOS DE PAMPA JULIÁN 2024 CON NAVEGACIÓN EN MODAL) -->
   <section class="videos-section section is-hidden" id="panelVideos">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Archivo Audiovisual</span>
-        <h2>Videos de Nuestras Misiones</h2>
-        <p>
-          Momentos en movimiento de nuestras salidas misioneras, incluyendo la misión
-          en la Comunidad Nativa Pampa Julián (Pichanaki).
-        </p>
+        <span class="eyebrow">Misión 2024 · Selva Central</span>
+        <h2>Comunidad Nativa Pampa Julián — Pichanaki</h2>
+        <p>Toca cualquier video para reproducirlo y cambiar entre los {VIDEOS_MISION.length} registros.</p>
       </div>
 
-      <div class="videos-grid">
-        {VIDEOS_MISION.map((vid) => (
-          <article class:list={["video-card", vid.orientacion === "vertical" ? "v-vertical" : "v-horizontal"]}>
-            <div class="video-frame">
-              {vid.embedUrl ? (
-                <iframe
-                  src={vid.embedUrl}
-                  title={vid.titulo}
-                  allow="autoplay; fullscreen"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
-              ) : (
-                <div class="video-placeholder">
-                  <span class="play-circle" aria-hidden="true">▶</span>
-                  <strong>Video listo para enlazar</strong>
-                  <small>
-                    Pega el ID de Drive de este video en <code>VIDEOS_MISION</code> dentro de <code>src/data/misiones.js</code>
-                  </small>
-                </div>
-              )}
-            </div>
+      <div class="videos-grid" id="videosGrid">
+        {VIDEOS_MISION.map((vid, idx) => (
+          <article class="video-card">
+            <button
+              type="button"
+              class="video-poster"
+              data-video-idx={idx}
+              data-video-src={vid.embedUrl}
+              data-video-title={vid.titulo}
+              data-video-place={`${vid.lugar} · Año ${vid.anio}`}
+              data-video-desc={vid.descripcion}
+              aria-label={`Reproducir ${vid.titulo}`}
+            >
+              <!-- Fondo decorativo siempre listo por si Drive no devuelve miniatura -->
+              <span class="poster-fallback" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
+                </svg>
+                <span>Pampa Julián · 2024</span>
+              </span>
+
+              <img
+                src={vid.thumb}
+                alt={vid.titulo}
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.remove()"
+              />
+              <span class="poster-shade" aria-hidden="true"></span>
+              <span class="video-num">Video 0{idx + 1}</span>
+              <span class="play-glass" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+              </span>
+            </button>
 
             <div class="video-info">
               <div class="v-badges">
                 <span class="v-year">Año {vid.anio}</span>
-                <span class="v-orient">{vid.orientacion === "vertical" ? "Vertical 9:16" : "Horizontal 16:9"}</span>
+                <span class="v-place-tag">Pichanaki</span>
               </div>
               <h3>{vid.titulo}</h3>
-              <span class="v-place">{vid.lugar}</span>
               <p>{vid.descripcion}</p>
             </div>
           </article>
@@ -156,11 +153,10 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     </div>
   </section>
 
-  <!-- LIGHTBOX iOS CON SWIPE PARA CELULAR -->
+  <!-- LIGHTBOX DE FOTOS -->
   <div class="lb-modal" id="galleryLightbox" aria-hidden="true">
     <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar imagen">&times;</button>
     <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Anterior">&#10094;</button>
-
     <div class="lb-stage" id="lbStage">
       <img id="lbImg" src="" alt="" referrerpolicy="no-referrer" />
       <div class="lb-caption">
@@ -170,448 +166,130 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
         <em id="lbCounter"></em>
       </div>
     </div>
-
     <button type="button" class="lb-nav next" id="lbNext" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <!-- MODAL REPRODUCTOR DE VIDEO (CON ANTERIOR / SIGUIENTE) -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <button type="button" class="lb-close" id="videoClose" aria-label="Cerrar video">&times;</button>
+    <button type="button" class="lb-nav prev" id="videoPrev" aria-label="Video anterior">&#10094;</button>
+
+    <div class="video-modal-shell">
+      <div class="video-player-wrap">
+        <iframe
+          id="videoIframe"
+          src=""
+          title="Reproductor de video de misión"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-modal-meta">
+        <div class="vm-top">
+          <span id="vmPlace"></span>
+          <em id="vmCounter">1 / {VIDEOS_MISION.length}</em>
+        </div>
+        <h3 id="vmTitle"></h3>
+        <p id="vmDesc"></p>
+      </div>
+    </div>
+
+    <button type="button" class="lb-nav next" id="videoNext" aria-label="Siguiente video">&#10095;</button>
   </div>
 </Layout>
 
 <style>
-  .page-hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, #1b050a 0%, #2c0812 100%);
-    color: #fff;
-    padding: 4.4rem 0 3.6rem;
-    text-align: center;
-    border-bottom: 2px solid rgba(198, 151, 73, 0.45);
-  }
+  .page-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #1b050a 0%, #2c0812 100%); color: #fff; padding: 4.4rem 0 3.6rem; text-align: center; border-bottom: 2px solid rgba(198, 151, 73, 0.45); }
+  .hero-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(198, 151, 73, 0.24), transparent 70%); top: -160px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 1; max-width: 740px; }
+  .page-hero h1 { color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.2rem); margin-bottom: 0.85rem; }
+  .page-hero p { color: #ebe0d2; margin-bottom: 1.8rem; }
 
-  .hero-glow {
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(198, 151, 73, 0.24), transparent 70%);
-    top: -160px;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
+  .mode-switch { display: inline-flex; padding: 0.34rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.18); gap: 0.35rem; }
+  .mode-btn { padding: 0.62rem 1.45rem; border-radius: 999px; border: none; background: transparent; color: #f2e8da; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: background 0.22s ease, color 0.22s ease; }
+  .mode-btn.active { background: var(--gold); color: #1f1406; }
+  .is-hidden { display: none; }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 740px;
-  }
+  /* Filtros de fotos */
+  .controls-shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.15rem; border-radius: 18px; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(12px); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(45, 18, 22, 0.06); margin-bottom: 1.1rem; }
+  .filter-group, .orient-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip-btn, .orient-btn { padding: 0.48rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--burgundy-dark); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+  .chip-btn:hover, .chip-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+  .orient-btn:hover, .orient-btn.active { background: var(--gold); border-color: var(--gold); color: #1f1406; }
+  .result-count { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.35rem; font-weight: 500; }
 
-  .page-hero h1 {
-    color: #fff;
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    margin-bottom: 0.85rem;
-  }
-
-  .page-hero p {
-    color: #ebe0d2;
-    margin-bottom: 1.8rem;
-  }
-
-  .mode-switch {
-    display: inline-flex;
-    padding: 0.32rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    gap: 0.35rem;
-  }
-
-  .mode-btn {
-    padding: 0.62rem 1.4rem;
-    border-radius: 999px;
-    border: none;
-    background: transparent;
-    color: #f2e8da;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: background 0.22s ease, color 0.22s ease;
-  }
-
-  .mode-btn.active {
-    background: var(--gold);
-    color: #1f1406;
-  }
-
-  .is-hidden {
-    display: none;
-  }
-
-  /* Controles de Galería */
-  .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.1rem;
-  }
-
-  .filter-group,
-  .orient-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .chip-btn,
-  .orient-btn {
-    padding: 0.5rem 1.05rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--burgundy-dark);
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .chip-btn:hover,
-  .chip-btn.active {
-    background: var(--burgundy);
-    border-color: var(--burgundy);
-    color: #fff;
-  }
-
-  .orient-btn:hover,
-  .orient-btn.active {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #1f1406;
-  }
-
-  .result-count {
-    font-size: 0.86rem;
-    color: var(--muted);
-    margin-bottom: 1.4rem;
-    font-weight: 500;
-  }
-
-  /* Rejilla adaptativa que respeta horizontales y verticales */
-  .masonry-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    grid-auto-rows: 220px;
-    grid-auto-flow: dense;
-    gap: 1rem;
-  }
-
-  .g-item {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    cursor: pointer;
-    background: #1b050a;
-    box-shadow: var(--shadow);
-  }
-
-  .g-item.is-vertical {
-    grid-row: span 2;
-  }
-
-  .g-item.hidden {
-    display: none;
-  }
-
-  .g-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease, filter 0.3s ease;
-  }
-
-  .g-item:hover img {
-    transform: scale(1.06);
-    filter: brightness(0.78);
-  }
-
-  .g-overlay {
-    position: absolute;
-    inset: 0;
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    background: linear-gradient(to top, rgba(22, 4, 9, 0.9) 0%, transparent 55%);
-    color: #fff;
-  }
-
-  .g-pill {
-    align-self: flex-start;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    background: rgba(198, 151, 73, 0.2);
-    border: 1px solid rgba(198, 151, 73, 0.55);
-    padding: 0.16rem 0.55rem;
-    border-radius: 999px;
-    margin-bottom: 0.35rem;
-  }
-
-  .g-overlay h4 {
-    color: #fff;
-    font-size: 0.96rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .g-overlay small {
-    font-size: 0.78rem;
-    color: #dfd2c3;
-  }
+  .masonry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); grid-auto-rows: 225px; grid-auto-flow: dense; gap: 1rem; }
+  .g-item { position: relative; border-radius: 18px; overflow: hidden; cursor: pointer; background: #1b050a; box-shadow: var(--shadow); }
+  .g-item.is-vertical { grid-row: span 2; }
+  .g-item.hidden { display: none; }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease, filter 0.3s ease; }
+  .g-item:hover img { transform: scale(1.06); filter: brightness(0.78); }
+  .zoom-badge { position: absolute; top: 0.75rem; right: 0.75rem; width: 34px; height: 34px; border-radius: 50%; background: rgba(27, 5, 10, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; display: grid; place-items: center; font-size: 0.9rem; opacity: 0; transform: scale(0.85); transition: opacity 0.25s ease, transform 0.25s ease; }
+  .g-item:hover .zoom-badge { opacity: 1; transform: scale(1); }
+  .g-overlay { position: absolute; inset: 0; padding: 1.05rem; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(22, 4, 9, 0.9) 0%, transparent 55%); color: #fff; }
+  .g-pill { align-self: flex-start; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); background: rgba(198, 151, 73, 0.22); border: 1px solid rgba(198, 151, 73, 0.55); padding: 0.16rem 0.55rem; border-radius: 999px; margin-bottom: 0.35rem; }
+  .g-overlay h4 { color: #fff; font-size: 0.96rem; margin-bottom: 0.15rem; }
+  .g-overlay small { font-size: 0.78rem; color: #dfd2c3; }
 
   /* Sección Videos */
-  .videos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.8rem;
-    align-items: start;
-  }
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+  .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .video-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgba(45, 18, 22, 0.14); }
+  .video-poster { position: relative; aspect-ratio: 16 / 10; width: 100%; border: none; padding: 0; cursor: pointer; overflow: hidden; background: radial-gradient(circle at 28% 22%, #4a1020 0%, #1d050c 60%, #120307 100%); display: grid; place-items: center; }
+  .poster-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 0.85rem; gap: 0.3rem; color: rgba(231, 207, 160, 0.55); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; pointer-events: none; }
+  .poster-fallback svg { width: 28px; height: 28px; opacity: 0.35; }
+  .video-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+  .video-card:hover .video-poster img { transform: scale(1.06); }
+  .poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 4, 8, 0.18), rgba(20, 4, 8, 0.68)); }
+  .video-num { position: absolute; top: 0.85rem; left: 0.85rem; z-index: 2; font-family: "Cinzel", Georgia, serif; font-size: 0.74rem; font-weight: 700; color: var(--gold-light); background: rgba(20, 4, 8, 0.78); border: 1px solid rgba(231, 207, 160, 0.45); padding: 0.22rem 0.65rem; border-radius: 999px; }
+  .play-glass { position: relative; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1.5px solid rgba(243, 220, 168, 0.88); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease; }
+  .play-glass svg { width: 26px; height: 26px; margin-left: 3px; }
+  .video-card:hover .play-glass { transform: scale(1.1); background: var(--gold); color: #1f1406; }
+  .video-info { padding: 1.25rem 1.35rem 1.4rem; }
+  .v-badges { display: flex; gap: 0.45rem; margin-bottom: 0.55rem; }
+  .v-year, .v-place-tag { font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.6rem; border-radius: 999px; }
+  .v-year { background: var(--burgundy); color: #fff; }
+  .v-place-tag { background: rgba(198, 151, 73, 0.2); color: var(--burgundy-dark); }
+  .video-info h3 { font-size: 1.06rem; margin-bottom: 0.35rem; }
+  .video-info p { font-size: 0.88rem; color: var(--muted); line-height: 1.48; }
 
-  .video-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
+  /* Modales compartidos */
+  .lb-modal, .video-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(12, 4, 7, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: none; align-items: center; justify-content: center; padding: 1.5rem 4rem; }
+  .lb-modal.open, .video-modal.open { display: flex; }
+  .lb-stage { max-width: 960px; width: 100%; text-align: center; touch-action: pan-y; }
+  .lb-stage img { max-height: 70vh; max-width: 100%; width: auto; margin: 0 auto; border-radius: 14px; border: 1.5px solid rgba(198, 151, 73, 0.75); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65); }
+  .lb-caption { margin-top: 1.05rem; color: #fff; }
+  .lb-caption span, .vm-top span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); font-weight: 700; }
+  .lb-caption h3, .video-modal-meta h3 { color: #fff; margin: 0.25rem 0; font-size: 1.22rem; }
+  .lb-caption p, .video-modal-meta p { color: #dfd3c5; max-width: 640px; margin: 0 auto 0.45rem; font-size: 0.9rem; }
+  .lb-caption em, .vm-top em { font-style: normal; font-size: 0.8rem; color: var(--gold-light); font-weight: 600; }
 
-  .video-frame {
-    position: relative;
-    width: 100%;
-    background: #140408;
-  }
-
-  .v-horizontal .video-frame {
-    aspect-ratio: 16 / 9;
-  }
-
-  .v-vertical .video-frame {
-    aspect-ratio: 9 / 16;
-    max-height: 540px;
-  }
-
-  .video-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-
-  .video-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    padding: 1.6rem;
-    text-align: center;
-    color: #f3e8d8;
-    background: radial-gradient(circle at center, #320914, #140408);
-  }
-
-  .play-circle {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: rgba(198, 151, 73, 0.22);
-    border: 1.5px solid var(--gold);
-    color: var(--gold-light);
-    font-size: 1.35rem;
-    display: grid;
-    place-items: center;
-  }
-
-  .video-placeholder small {
-    font-size: 0.82rem;
-    color: #cbbba7;
-    max-width: 340px;
-  }
-
-  .video-placeholder code {
-    color: var(--gold-light);
-    background: rgba(255, 255, 255, 0.08);
-    padding: 0.1rem 0.35rem;
-    border-radius: 4px;
-  }
-
-  .video-info {
-    padding: 1.4rem;
-  }
-
-  .v-badges {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .v-year,
-  .v-orient {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-  }
-
-  .v-year {
-    background: var(--burgundy);
-    color: #fff;
-  }
-
-  .v-orient {
-    background: rgba(198, 151, 73, 0.2);
-    color: var(--burgundy-dark);
-  }
-
-  .video-info h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.2rem;
-  }
-
-  .v-place {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    margin-bottom: 0.55rem;
-  }
-
-  .video-info p {
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  /* Lightbox */
-  .lb-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1200;
-    background: rgba(12, 4, 7, 0.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem 1rem;
-  }
-
-  .lb-modal.open {
-    display: flex;
-  }
-
-  .lb-stage {
-    max-width: 960px;
-    width: 100%;
-    text-align: center;
-    touch-action: pan-y;
-  }
-
-  .lb-stage img {
-    max-height: 70vh;
-    max-width: 100%;
-    width: auto;
-    margin: 0 auto;
-    border-radius: 14px;
-    border: 1.5px solid rgba(198, 151, 73, 0.75);
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
-  }
-
-  .lb-caption {
-    margin-top: 1.05rem;
-    color: #fff;
-  }
-
-  .lb-caption span {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold-light);
-    font-weight: 700;
-  }
-
-  .lb-caption h3 {
-    color: #fff;
-    margin: 0.25rem 0;
-    font-size: 1.25rem;
-  }
-
-  .lb-caption p {
-    color: #dfd3c5;
-    max-width: 640px;
-    margin: 0 auto 0.45rem;
-    font-size: 0.9rem;
-  }
-
-  .lb-caption em {
-    font-style: normal;
-    font-size: 0.8rem;
-    color: var(--gold-light);
-  }
-
-  .lb-close,
-  .lb-nav {
-    position: fixed;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    color: #fff;
-    font-size: 1.4rem;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .lb-close:hover,
-  .lb-nav:hover {
-    background: var(--gold);
-    color: #1f1406;
-  }
-
+  .lb-close, .lb-nav { position: fixed; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); color: #fff; font-size: 1.4rem; cursor: pointer; display: grid; place-items: center; z-index: 20; transition: background 0.2s ease, color 0.2s ease; }
+  .lb-close:hover, .lb-nav:hover { background: var(--gold); color: #1f1406; }
   .lb-close { top: 1.1rem; right: 1.1rem; }
   .lb-prev { left: 1.1rem; top: 50%; transform: translateY(-50%); }
   .lb-next { right: 1.1rem; top: 50%; transform: translateY(-50%); }
 
+  .video-modal-shell { width: min(920px, 100%); background: rgba(24, 12, 16, 0.96); border: 1px solid rgba(231, 207, 160, 0.35); border-radius: 22px; overflow: hidden; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65); }
+  .video-player-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .video-modal-meta { padding: 1.15rem 1.5rem 1.35rem; text-align: center; }
+  .vm-top { display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+  .video-modal-meta p { margin-bottom: 0; }
+
   @media (max-width: 768px) {
     .page-hero { padding: 3.4rem 0 2.8rem; }
-    .controls-bar { justify-content: center; }
-    .masonry-grid {
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 155px;
-      gap: 0.7rem;
-    }
-    .lb-nav {
-      width: 38px;
-      height: 38px;
-      font-size: 1.1rem;
-    }
-    .lb-prev { left: 0.55rem; }
-    .lb-next { right: 0.55rem; }
+    .controls-shell { justify-content: center; padding: 0.8rem; }
+    .masonry-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 155px; gap: 0.7rem; }
+    .lb-modal, .video-modal { padding: 1rem 0.7rem; }
+    .lb-nav { width: 38px; height: 38px; font-size: 1.1rem; }
+    .lb-prev { left: 0.45rem; }
+    .lb-next { right: 0.45rem; }
   }
 </style>
 
 <script>
-  // 1. Cambio de pestaña Fotos / Videos
+  // 1. Pestañas Fotos / Videos
   const modeBtns = document.querySelectorAll(".mode-btn");
   const panelFotos = document.getElementById("panelFotos");
   const panelVideos = document.getElementById("panelVideos");
@@ -625,17 +303,13 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     panelFotos?.classList.toggle("is-hidden", tab !== "fotos");
     panelVideos?.classList.toggle("is-hidden", tab !== "videos");
   }
+  modeBtns.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
-  });
-
-  // 2. Filtros combinados (Año + Orientación)
+  // 2. Filtros de fotos (Año + Orientación)
   const yearBtns = document.querySelectorAll(".chip-btn");
   const orientBtns = document.querySelectorAll(".orient-btn");
   const items = Array.from(document.querySelectorAll("#galleryGrid .g-item"));
   const countEl = document.getElementById("resultCount");
-
   let selectedYear = "Todos";
   let selectedOrient = "todas";
   let visibleItems = [...items];
@@ -653,25 +327,20 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     }
   }
 
-  yearBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      yearBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedYear = btn.getAttribute("data-year") || "Todos";
-      applyFilters();
-    });
-  });
+  yearBtns.forEach((btn) => btn.addEventListener("click", () => {
+    yearBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedYear = btn.getAttribute("data-year") || "Todos";
+    applyFilters();
+  }));
 
-  orientBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      orientBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedOrient = btn.getAttribute("data-orient") || "todas";
-      applyFilters();
-    });
-  });
+  orientBtns.forEach((btn) => btn.addEventListener("click", () => {
+    orientBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedOrient = btn.getAttribute("data-orient") || "todas";
+    applyFilters();
+  }));
 
-  // Permite entrar directo por enlace desde /misiones (?anio=2012 o #videos)
   const params = new URLSearchParams(window.location.search);
   const urlYear = params.get("anio");
   if (urlYear) {
@@ -683,11 +352,9 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
       applyFilters();
     }
   }
-  if (window.location.hash === "#videos") {
-    switchTab("videos");
-  }
+  if (window.location.hash === "#videos") switchTab("videos");
 
-  // 3. Lightbox con teclado y swipe móvil
+  // 3. Lightbox de fotos
   const lb = document.getElementById("galleryLightbox");
   const lbStage = document.getElementById("lbStage");
   const lbImg = document.getElementById("lbImg");
@@ -700,14 +367,12 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     if (!visibleItems.length || !lb || !lbImg) return;
     currentIdx = (idx + visibleItems.length) % visibleItems.length;
     const item = visibleItems[currentIdx];
-
     lbImg.setAttribute("src", item.getAttribute("data-src") || "");
     lbImg.setAttribute("alt", item.getAttribute("data-title") || "");
     if (lbMeta) lbMeta.textContent = item.getAttribute("data-meta") || "";
     if (lbTitle) lbTitle.textContent = item.getAttribute("data-title") || "";
     if (lbDesc) lbDesc.textContent = item.getAttribute("data-desc") || "";
     if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${visibleItems.length}`;
-
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -719,36 +384,81 @@ const aniosDisponibles = ["Todos", ...POSTS_MISIONES.map((p) => p.anio)];
     document.body.style.overflow = "";
   }
 
-  items.forEach((item) => {
-    item.addEventListener("click", () => {
-      const idx = visibleItems.indexOf(item);
-      if (idx !== -1) openPhoto(idx);
-    });
-  });
+  items.forEach((item) => item.addEventListener("click", () => {
+    const idx = visibleItems.indexOf(item);
+    if (idx !== -1) openPhoto(idx);
+  }));
 
   document.getElementById("lbClose")?.addEventListener("click", closeLb);
   document.getElementById("lbPrev")?.addEventListener("click", () => openPhoto(currentIdx - 1));
   document.getElementById("lbNext")?.addEventListener("click", () => openPhoto(currentIdx + 1));
-
-  lb?.addEventListener("click", (e) => {
-    if (e.target === lb) closeLb();
-  });
+  lb?.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
 
   let touchStartX = 0;
-  lbStage?.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-  }, { passive: true });
-
+  lbStage?.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
   lbStage?.addEventListener("touchend", (e) => {
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) < 40) return;
     openPhoto(currentIdx + (diff > 0 ? 1 : -1));
   }, { passive: true });
 
+  // 4. Modal reproductor de videos con navegación Anterior / Siguiente
+  const videoBtns = Array.from(document.querySelectorAll("#videosGrid .video-poster"));
+  const videoModal = document.getElementById("videoModal");
+  const videoIframe = document.getElementById("videoIframe");
+  const vmPlace = document.getElementById("vmPlace");
+  const vmTitle = document.getElementById("vmTitle");
+  const vmDesc = document.getElementById("vmDesc");
+  const vmCounter = document.getElementById("vmCounter");
+  let currentVideoIdx = 0;
+
+  function openVideo(idx) {
+    if (!videoBtns.length || !videoModal || !videoIframe) return;
+    currentVideoIdx = (idx + videoBtns.length) % videoBtns.length;
+    const btn = videoBtns[currentVideoIdx];
+    const src = btn.getAttribute("data-video-src") || "";
+    if (!src) return;
+
+    videoIframe.setAttribute("src", src);
+    if (vmPlace) vmPlace.textContent = btn.getAttribute("data-video-place") || "";
+    if (vmTitle) vmTitle.textContent = btn.getAttribute("data-video-title") || "";
+    if (vmDesc) vmDesc.textContent = btn.getAttribute("data-video-desc") || "";
+    if (vmCounter) vmCounter.textContent = `${currentVideoIdx + 1} / ${videoBtns.length}`;
+
+    videoModal.classList.add("open");
+    videoModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeVideoModal() {
+    videoModal?.classList.remove("open");
+    videoModal?.setAttribute("aria-hidden", "true");
+    if (videoIframe) videoIframe.setAttribute("src", "");
+    document.body.style.overflow = "";
+  }
+
+  videoBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => openVideo(idx));
+  });
+
+  document.getElementById("videoClose")?.addEventListener("click", closeVideoModal);
+  document.getElementById("videoPrev")?.addEventListener("click", () => openVideo(currentVideoIdx - 1));
+  document.getElementById("videoNext")?.addEventListener("click", () => openVideo(currentVideoIdx + 1));
+  videoModal?.addEventListener("click", (e) => { if (e.target === videoModal) closeVideoModal(); });
+
   document.addEventListener("keydown", (e) => {
-    if (!lb?.classList.contains("open")) return;
-    if (e.key === "Escape") closeLb();
-    if (e.key === "ArrowLeft") openPhoto(currentIdx - 1);
-    if (e.key === "ArrowRight") openPhoto(currentIdx + 1);
+    if (e.key === "Escape") {
+      if (videoModal?.classList.contains("open")) closeVideoModal();
+      else if (lb?.classList.contains("open")) closeLb();
+    }
+    if (videoModal?.classList.contains("open")) {
+      if (e.key === "ArrowLeft") openVideo(currentVideoIdx - 1);
+      if (e.key === "ArrowRight") openVideo(currentVideoIdx + 1);
+      return;
+    }
+    if (lb?.classList.contains("open")) {
+      if (e.key === "ArrowLeft") openPhoto(currentIdx - 1);
+      if (e.key === "ArrowRight") openPhoto(currentIdx + 1);
+    }
   });
 </script>

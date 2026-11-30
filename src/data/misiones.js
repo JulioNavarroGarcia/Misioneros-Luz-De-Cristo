@@ -1,9 +1,10 @@
 const driveImg = (id, width = 1200) => `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+const driveVideo = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
-// Logo oficial de Misioneros Luz de Cristo (LOGO.jpeg en Google Drive)
-export const LOGO_URL = driveImg("11eoq37GEd_K7nXA1uDrRs0j3WItbRV2g", 512);
+// Logo local en public/logo.png y correo oficial
+export const LOGO_URL = "/logo.png";
+export const EMAIL_CONTACTO = "misionerosluzdecristo@gmail.com";
 
-// Redes activas (usadas en Navbar móvil, Footer y página de Contacto)
 export const REDES_SOCIALES = [
   {
     id: "facebook",
@@ -25,7 +26,6 @@ export const REDES_SOCIALES = [
   },
 ];
 
-// Carrusel iOS del inicio (en celular solo se muestran las activas)
 export const REDES_IOS = [
   {
     id: "facebook",
@@ -65,7 +65,6 @@ export const REDES_IOS = [
   },
 ];
 
-// Identidad oficial de la organización
 export const IDENTIDAD = {
   nombre: "Misioneros Luz de Cristo",
   anioInicio: 2012,
@@ -90,7 +89,6 @@ export const IDENTIDAD = {
   ],
 };
 
-// Lugares reales visitados en nuestras misiones
 export const LUGARES_MISION = [
   {
     anio: "2012",
@@ -108,11 +106,10 @@ export const LUGARES_MISION = [
     anio: "2024",
     lugar: "Comunidad Nativa Pampa Julián",
     region: "Pichanaki · Junín",
-    nota: "Misión en la selva central (video en galería)",
+    nota: "Misión en la selva central (videos en galería)",
   },
 ];
 
-// Fotos de la carpeta "div" para el fondo en movimiento del Hero
 export const HERO_COLLAGE = {
   horizontales: [
     driveImg("1OiCEoOVNQ8_i8Yp3PIRHW7U0E4oZP9yn", 900),
@@ -127,16 +124,15 @@ export const HERO_COLLAGE = {
   ],
 };
 
-// Publicaciones tipo Facebook conectadas a mision-2012, mision-2023 y mision-2025
 export const POSTS_MISIONES = [
   {
     id: "mision-2012",
     autor: "Misioneros Luz de Cristo",
-    fechaPublicacion: "Misión Histórica · Archivo",
+    fechaPublicacion: "Valle de Sondondo · Ayacucho",
     anio: "2012",
-    titulo: "Misión 2012 — Donde Comenzó Todo",
+    titulo: "Misión 2012 — Valle de Sondondo",
     descripcion:
-      "Nuestras primeras jornadas misioneras llevando alegría, alimentos, catequesis y fraternidad a los niños y familias más necesitadas del Perú.",
+      "Llegamos al Valle de Sondondo, en Ayacucho, en nuestras primeras jornadas misioneras llevando alegría, alimentos, catequesis y fraternidad a los niños y familias de la comunidad.",
     reacciones: 54,
     verticales: [
       driveImg("1a6v-7PHEPdnBKztcRvrAdDCpPm-eNF_c", 900),
@@ -158,11 +154,11 @@ export const POSTS_MISIONES = [
   {
     id: "mision-2023",
     autor: "Misioneros Luz de Cristo",
-    fechaPublicacion: "Campaña Solidaria 2023",
+    fechaPublicacion: "Huarochirí · Lima",
     anio: "2023",
-    titulo: "Misión 2023 — Encuentro y Sonrisas",
+    titulo: "Misión 2023 — Huarochirí",
     descripcion:
-      "Acompañamiento comunitario, entrega de regalos y ayuda solidaria compartiendo esperanza con cada familia visitada.",
+      "Visitamos las comunidades de Huarochirí, en la sierra de Lima, compartiendo regalos, ayuda solidaria y momentos de esperanza junto a cada familia.",
     reacciones: 68,
     verticales: [
       driveImg("1n4Lbhp2kRMpK3oUEG8kA7nAMmNQwcZI_", 900),
@@ -177,11 +173,11 @@ export const POSTS_MISIONES = [
   {
     id: "mision-2025",
     autor: "Misioneros Luz de Cristo",
-    fechaPublicacion: "Campaña Solidaria 2025",
+    fechaPublicacion: "Campaña Solidaria · Perú",
     anio: "2025",
     titulo: "Misión 2025 — Luz de Cristo en Acción",
     descripcion:
-      "Crónica fotográfica completa de la misión 2025: campañas navideñas, regalos, abrazos y momentos de fe junto a niños y adultos mayores.",
+      "Crónica fotográfica completa de la campaña navideña 2025: regalos, abrazos y momentos de fe junto a niños y adultos mayores.",
     reacciones: 92,
     verticales: [
       driveImg("1Mt3m9rCqYEB3TqZB-MmSHxe3BIyo9FpV", 900),
@@ -218,7 +214,26 @@ export const POSTS_MISIONES = [
   totalFotos: m.verticales.length + m.horizontales.length,
 }));
 
-// Datos para las páginas internas (/misiones y /galeria)
+// Los 8 videos reales de mision-2024/videos (Comunidad Nativa Pampa Julián, Pichanaki)
+export const VIDEOS_MISION = [
+  { id: "1xymlkSybEFxpcmb0fnxdD_Z7IMdg4e98", n: 1, descripcion: "Llegada y encuentro con la Comunidad Nativa Pampa Julián en Pichanaki." },
+  { id: "1MsbNIvURloXl3CGPYskic4WaOJaRqAWc", n: 2, descripcion: "Momentos de alegría compartiendo con los niños de Pampa Julián." },
+  { id: "1pYog1mlpQ0SY1eUf7zjS3_2av3pseBs0", n: 3, descripcion: "Jornada solidaria y entrega de regalos en la selva central." },
+  { id: "1nw2Q6S84mfSIm-fGUw0llTwSF48XAcBB", n: 4, descripcion: "Actividades comunitarias y sonrisas junto a las familias." },
+  { id: "1taWYnLdBRpQztSzJklodwLwIhTeLRtSw", n: 5, descripcion: "Instantes de fe, unión y servicio fraterno en Pichanaki." },
+  { id: "1iP9XF7iFZeH3fhVdJt0crwARS8Sug1kX", n: 6, descripcion: "Resumen de la jornada navideña en Comunidad Nativa Pampa Julián." },
+  { id: "1YXWrpA1Qn59AUw4wWgybRlX3T4a_EboY", n: 7, descripcion: "Voluntarios compartiendo con niños y padres de familia." },
+  { id: "1hu_L8j-m-bK2o7h0OQrFe1BBlpw0TOMU", n: 8, descripcion: "Cierre de misión y despedida llena de gratitud en Pampa Julián." },
+].map((v) => ({
+  id: `pampa-julian-2024-${v.n}`,
+  titulo: `Misión Pampa Julián — Video ${v.n}`,
+  anio: "2024",
+  lugar: "Comunidad Nativa Pampa Julián · Pichanaki",
+  descripcion: v.descripcion,
+  thumb: driveImg(v.id, 800),
+  embedUrl: driveVideo(v.id),
+}));
+
 export const MISIONES = [
   {
     id: "campanas-navidenas",
@@ -228,7 +243,7 @@ export const MISIONES = [
     frecuencia: "Cada año desde 2012",
     imagen: driveImg("1qFLa9RsECzmCYGLZFyF0oUGfP-efbDDE", 900),
     resumen:
-      "Compartimos regalos, chocolotadas, sonrisas y momentos de felicidad con niños y familias necesitadas.",
+      "Compartimos regalos, chocolatadas, sonrisas y momentos de felicidad con niños y familias necesitadas.",
     descripcion:
       "Soñamos con que ningún niño se quede sin una sonrisa en Navidad. Cada año movilizamos misioneros laicos para llevar alegría, esperanza y fe a rincones del Perú.",
     destacada: true,
@@ -258,53 +273,5 @@ export const MISIONES = [
     descripcion:
       "Preparamos cada salida con meses de anticipación recolectando donaciones, organizando la logística y fortaleciendo nuestra vida espiritual.",
     destacada: true,
-  },
-];
-
-export const GALERIA_FOTOS = [
-  {
-    src: driveImg("1qFLa9RsECzmCYGLZFyF0oUGfP-efbDDE", 1200),
-    titulo: "Campaña Solidaria 2025",
-    categoria: "Misión 2025",
-    fecha: "2025",
-    descripcion: "Misioneros Luz de Cristo compartiendo alegría y esperanza con la comunidad.",
-  },
-  {
-    src: driveImg("112de2WxpDXlCRlWtprHhMSZkRzqCEQeG", 1200),
-    titulo: "Primeras salidas misioneras",
-    categoria: "Misión 2012",
-    fecha: "2012",
-    descripcion: "Recuerdos del inicio de nuestra misión ayudando cada año desde 2012.",
-  },
-  {
-    src: driveImg("1n4Lbhp2kRMpK3oUEG8kA7nAMmNQwcZI_", 1200),
-    titulo: "Jornada Misionera 2023",
-    categoria: "Misión 2023",
-    fecha: "2023",
-    descripcion: "Encuentro fraterno y sonrisas compartidas junto a las familias.",
-  },
-  {
-    src: driveImg("1Eo-9A-_Q9-lRM4vuCoMVgUD3hxjswnMG", 1200),
-    titulo: "Trabajo en equipo y fe",
-    categoria: "Misión 2025",
-    fecha: "2025",
-    descripcion: "Voluntarios comprometidos llevando la luz de Cristo donde más se necesita.",
-  },
-];
-
-const driveVideo = (id) => (id ? `https://drive.google.com/file/d/${id}/preview` : "");
-
-// Videos para la pestaña "Videos" en /galeria
-// Cuando quieras activar un video de Drive, reemplaza "" por el ID que aparece en su enlace (/file/d/AQUI_EL_ID/view)
-export const VIDEOS_MISION = [
-  {
-    id: "video-pampa-julian-2024",
-    titulo: "Misión 2024 — Comunidad Nativa Pampa Julián",
-    anio: "2024",
-    lugar: "Pichanaki · Junín",
-    orientacion: "horizontal", // "horizontal" (16:9) o "vertical" (9:16)
-    descripcion:
-      "Registro en video de nuestra jornada solidaria y navideña llevando alegría, regalos y la luz de Cristo a la selva central.",
-    embedUrl: driveVideo(""),
   },
 ];

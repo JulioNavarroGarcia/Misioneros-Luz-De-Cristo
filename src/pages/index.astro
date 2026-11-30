@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import {
   LOGO_URL,
   IDENTIDAD,
-  LUGARES_MISION,
   HERO_COLLAGE,
   POSTS_MISIONES,
   REDES_IOS,
@@ -23,10 +22,7 @@ function armarCollage(post) {
     post.verticales[1] || todas[1] || todas[0],
   ].filter(Boolean);
 
-  const derPool = post.horizontales.length
-    ? post.horizontales
-    : todas.slice(izq.length);
-
+  const derPool = post.horizontales.length ? post.horizontales : todas.slice(izq.length);
   const der = [
     derPool[0] || todas[2 % todas.length],
     derPool[1] || todas[3 % todas.length],
@@ -42,7 +38,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
 ---
 
 <Layout title="Inicio | Misioneros Luz de Cristo">
-  <!-- 1. PORTADA CON COLLAGE DE FOTOS VISIBLES DE FONDO (CARPETA "div") -->
+  <!-- 1. PORTADA -->
   <section class="hero">
     <div class="hero-bg-wall" aria-hidden="true">
       <div class="hero-marquee">
@@ -74,11 +70,10 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
       </div>
     </div>
 
-    <!-- Velo radial focalizado: deja las fotos nítidas alrededor y asegura lectura en el centro -->
     <div class="hero-tint" aria-hidden="true"></div>
 
     <div class="container hero-content">
-      <h1>Somos Misioneros Llevando la Luz de Cristo Desde el 2012</h1>
+      <h1>Una Misión de Amor y Esperanza Desde el 2012</h1>
       <p class="hero-motto">{IDENTIDAD.lema}</p>
       <p class="hero-sub">
         Cada año recorremos comunidades del Perú con campañas navideñas solidarias,
@@ -91,29 +86,29 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     </div>
   </section>
 
-  <!-- 2. CONTADORES DE IMPACTO DESDE 2012 -->
+  <!-- 2. CONTADORES (VELOCIDAD LENTA Y +300 FAMILIAS) -->
   <section class="stats-bar">
     <div class="container stats-grid">
       <div class="stat">
-        <strong class="counter" data-target="2012" data-start="2000">2012</strong>
+        <strong class="counter" data-target="2012" data-start="1995">1995</strong>
         <span>Año en que Iniciamos</span>
       </div>
       <div class="stat">
-        <strong class="counter" data-target="14" data-prefix="+">0</strong>
+        <strong class="counter" data-target="14" data-prefix="+">+0</strong>
         <span>Años Ayudando sin Parar</span>
       </div>
       <div class="stat">
-        <strong class="counter" data-target="1250" data-prefix="+">0</strong>
-        <span>Niños y Familias Alcanzadas</span>
+        <strong class="counter" data-target="300" data-prefix="+">+0</strong>
+        <span>Familias Ayudadas</span>
       </div>
       <div class="stat">
-        <strong class="counter" data-target="100" data-suffix="%">0</strong>
+        <strong class="counter" data-target="100" data-suffix="%">0%</strong>
         <span>Misioneros Laicos Voluntarios</span>
       </div>
     </div>
   </section>
 
-  <!-- 3. IDENTIDAD CON SILUETA DORADA DE SAN JOSÉ DE FONDO -->
+  <!-- 3. IDENTIDAD CON SILUETA DORADA DE SAN JOSÉ -->
   <section class="identity-section section" id="identidad">
     <div class="st-joseph-bg" aria-hidden="true">
       <svg viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -123,35 +118,10 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
           d="M222 66C198 66 180 84 180 108C180 120 185 131 193 139C186 144 182 149 178 156C174 140 162 128 145 128C124 128 109 144 109 164C109 178 117 190 128 196C112 206 101 224 98 247L89 318C87 336 96 352 110 361L96 520C95 530 103 538 113 538H306C316 538 324 529 323 519L308 355C325 344 335 324 333 301L323 224C319 194 299 170 271 160C263 157 256 153 250 148C259 138 264 124 264 108C264 84 246 66 222 66Z"
           fill="#c69749"
         />
-        <path
-          d="M150 205C168 206 184 218 190 236C197 256 191 280 176 294C198 297 224 295 246 284"
-          stroke="#24060c"
-          stroke-width="6"
-          stroke-linecap="round"
-          opacity="0.7"
-        />
-        <path
-          d="M262 178C246 206 236 244 234 294C232 346 240 422 252 518"
-          stroke="#24060c"
-          stroke-width="5"
-          stroke-linecap="round"
-          opacity="0.55"
-        />
-        <path
-          d="M158 318C150 362 146 436 144 518"
-          stroke="#24060c"
-          stroke-width="5"
-          stroke-linecap="round"
-          opacity="0.55"
-        />
-        <path
-          d="M272 268L298 196M298 196C292 184 296 172 308 170C312 182 308 192 298 196ZM298 196C310 190 322 195 324 206C312 210 302 206 298 196ZM286 224C275 218 271 208 276 198C286 203 290 213 286 224Z"
-          stroke="#24060c"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          opacity="0.75"
-        />
+        <path d="M150 205C168 206 184 218 190 236C197 256 191 280 176 294C198 297 224 295 246 284" stroke="#24060c" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+        <path d="M262 178C246 206 236 244 234 294C232 346 240 422 252 518" stroke="#24060c" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+        <path d="M158 318C150 362 146 436 144 518" stroke="#24060c" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+        <path d="M272 268L298 196M298 196C292 184 296 172 308 170C312 182 308 192 298 196ZM298 196C310 190 322 195 324 206C312 210 302 206 298 196ZM286 224C275 218 271 208 276 198C286 203 290 213 286 224Z" stroke="#24060c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
       </svg>
     </div>
 
@@ -159,23 +129,20 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
       <div class="section-header identity-head reveal">
         <span class="eyebrow">Quiénes Somos · San José Nuestro Ejemplo</span>
         <h2>Misión, Visión y Valores</h2>
-        <p>
-          Una gran familia de misioneros laicos católicos unidos para llevar alegría,
-          fe y esperanza a cada rincón del Perú.
-        </p>
+        <p>Una gran familia de misioneros laicos católicos unidos para llevar alegría, fe y esperanza a cada rincón del Perú.</p>
       </div>
 
       <div class="mv-grid">
         <article class="glass-panel reveal">
           <span class="panel-tag">Nuestra Misión</span>
           <h3>Servir con Amor que Transforma</h3>
-          {IDENTIDAD.mision.map((parrafo) => <p>{parrafo}</p>)}
+          {IDENTIDAD.mision.map((p) => <p>{p}</p>)}
         </article>
 
         <article class="glass-panel reveal">
           <span class="panel-tag">Nuestra Visión</span>
           <h3>Ningún Niño Sin una Sonrisa</h3>
-          {IDENTIDAD.vision.map((parrafo) => <p>{parrafo}</p>)}
+          {IDENTIDAD.vision.map((p) => <p>{p}</p>)}
         </article>
       </div>
 
@@ -191,38 +158,12 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
           {IDENTIDAD.valores.map((val) => (
             <div class="value-chip">
               <span class="val-icon" aria-hidden="true">
-                {val.id === "amor" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 21s-7-4.35-9.33-8.36C.9 9.57 2.4 5.5 6.2 5.1 8.4 4.86 10.3 6 12 7.8 13.7 6 15.6 4.86 17.8 5.1c3.8.4 5.3 4.47 3.53 7.54C19 16.65 12 21 12 21z" />
-                  </svg>
-                )}
-                {val.id === "fe" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 3v18M7 8h10" stroke-linecap="round" />
-                  </svg>
-                )}
-                {val.id === "solidaridad" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-2.7 2.7-4.5 6-4.5s6 1.8 6 4.5M14 14.8c.7-.2 1.4-.3 2-.3 3.3 0 6 1.8 6 4.5" stroke-linecap="round" />
-                  </svg>
-                )}
-                {val.id === "humildad" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 21c4.5-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 2.5 8 7 11z" />
-                    <path d="M12 7v7" stroke-linecap="round" />
-                  </svg>
-                )}
-                {val.id === "generosidad" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="3" y="8" width="18" height="4" rx="1" />
-                    <path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 2.5-2.5V8M16.5 8A2.5 2.5 0 1 0 14 5.5V8" />
-                  </svg>
-                )}
-                {val.id === "compromiso" && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" stroke-linejoin="round" />
-                  </svg>
-                )}
+                {val.id === "amor" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.33-8.36C.9 9.57 2.4 5.5 6.2 5.1 8.4 4.86 10.3 6 12 7.8 13.7 6 15.6 4.86 17.8 5.1c3.8.4 5.3 4.47 3.53 7.54C19 16.65 12 21 12 21z" /></svg>}
+                {val.id === "fe" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8h10" stroke-linecap="round" /></svg>}
+                {val.id === "solidaridad" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-2.7 2.7-4.5 6-4.5s6 1.8 6 4.5M14 14.8c.7-.2 1.4-.3 2-.3 3.3 0 6 1.8 6 4.5" stroke-linecap="round" /></svg>}
+                {val.id === "humildad" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c4.5-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 2.5 8 7 11z" /><path d="M12 7v7" stroke-linecap="round" /></svg>}
+                {val.id === "generosidad" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 2.5-2.5V8M16.5 8A2.5 2.5 0 1 0 14 5.5V8" /></svg>}
+                {val.id === "compromiso" && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" stroke-linejoin="round" /></svg>}
               </span>
               <strong>{val.titulo}</strong>
             </div>
@@ -232,12 +173,12 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     </div>
   </section>
 
-  <!-- 4. LUGARES VISITADOS + MURO HORIZONTAL TIPO FACEBOOK -->
+  <!-- 4. MURO HORIZONTAL TIPO FACEBOOK (SIN TARJETAS DE UBICACIONES NI BOTONES EXTRA) -->
   <section class="wall-section section" id="muro-misiones">
     <div class="container">
       <div class="section-header reveal">
-        <span class="eyebrow">Nuestra Ruta en el Perú</span>
-        <h2>Crónicas y Lugares de Misión</h2>
+        <span class="eyebrow">Archivo Vivo · 2012 — 2025</span>
+        <h2>Crónicas y Fotos de Cada Viaje</h2>
         <p class="desktop-hint">
           Mantén el cursor <strong>3 segundos</strong> sobre una misión para abrir la vista inmersiva,
           o haz clic en cualquier foto para ver el álbum completo.
@@ -246,35 +187,9 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
           Toca cualquier publicación o foto para abrir el álbum completo y deslizar cada recuerdo.
         </p>
       </div>
-
-      <!-- Ruta de lugares reales visitados -->
-      <div class="places-grid reveal">
-        {LUGARES_MISION.map((item) => (
-          <article class="place-card">
-            <div class="place-top">
-              <span class="place-year">{item.anio}</span>
-              <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
-                <circle cx="12" cy="10" r="2.2" />
-              </svg>
-            </div>
-            <h3>{item.lugar}</h3>
-            <span class="place-region">{item.region}</span>
-            <p>{item.nota}</p>
-          </article>
-        ))}
-      </div>
-
-      <div class="wall-controls">
-        <button type="button" id="toggleMotion" class="glass-pill-btn">
-          ⏸ Pausar filas
-        </button>
-        <a href="/galeria" class="control-link">Ver galería y videos →</a>
-      </div>
     </div>
 
     <div class="fb-wall" id="fbWall">
-      <!-- FILA 1 (PC y Celular) -->
       <div class="fb-row dir-left" data-row="1">
         <div class="fb-track">
           {[0, 1].map(() => (
@@ -285,60 +200,30 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                 return (
                   <article class="fb-card" data-post-id={post.id}>
                     <div class="hold-bar"><span></span></div>
-
                     <header class="fb-header">
-                      <img
-                        src={LOGO_URL}
-                        alt=""
-                        class="fb-avatar-img"
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                      />
+                      <img src={LOGO_URL} alt="" class="fb-avatar-img" width="40" height="40" loading="lazy" />
                       <div class="fb-meta">
                         <strong>{post.autor}</strong>
-                        <span>
-                          {post.fechaPublicacion} · <em class="year-pill">Año {post.anio}</em>
-                        </span>
+                        <span>{post.fechaPublicacion} · <em class="year-pill">Año {post.anio}</em></span>
                       </div>
                     </header>
-
                     <div class="fb-text">
                       <h3>{post.titulo}</h3>
                       <p>{post.descripcion}</p>
                     </div>
-
                     <div class="fb-collage">
                       <div class="fb-left">
-                        {izq.map((foto, idx) => {
-                          const realIdx = Math.max(0, todas.indexOf(foto));
-                          return (
-                            <button
-                              type="button"
-                              class="fb-photo-btn"
-                              data-open-post={post.id}
-                              data-photo-idx={realIdx}
-                              aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}
-                            >
-                              <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
-                            </button>
-                          );
-                        })}
+                        {izq.map((foto, idx) => (
+                          <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}>
+                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                          </button>
+                        ))}
                       </div>
-
                       <div class="fb-right">
                         {der.map((foto, idx) => {
-                          const realIdx = Math.max(0, todas.indexOf(foto));
                           const isLast = idx === der.length - 1 && extra > 0;
                           return (
-                            <button
-                              type="button"
-                              class="fb-photo-btn"
-                              data-open-post={post.id}
-                              data-photo-idx={realIdx}
-                              aria-label={`Abrir álbum de ${post.titulo}`}
-                            >
+                            <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir álbum de ${post.titulo}`}>
                               <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
                               {isLast && <span class="fb-more">+{extra}</span>}
                             </button>
@@ -346,15 +231,9 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                         })}
                       </div>
                     </div>
-
                     <footer class="fb-footer">
                       <span>❤ {post.reacciones}</span>
-                      <button
-                        type="button"
-                        class="fb-open-album"
-                        data-open-post={post.id}
-                        data-photo-idx="0"
-                      >
+                      <button type="button" class="fb-open-album" data-open-post={post.id} data-photo-idx="0">
                         Abrir álbum ({post.totalFotos} fotos) →
                       </button>
                     </footer>
@@ -366,7 +245,6 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
         </div>
       </div>
 
-      <!-- FILA 2 (Solo PC, dirección opuesta) -->
       <div class="fb-row dir-right desktop-only-row" data-row="2">
         <div class="fb-track">
           {[0, 1].map(() => (
@@ -377,60 +255,30 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                 return (
                   <article class="fb-card" data-post-id={post.id}>
                     <div class="hold-bar"><span></span></div>
-
                     <header class="fb-header">
-                      <img
-                        src={LOGO_URL}
-                        alt=""
-                        class="fb-avatar-img"
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                      />
+                      <img src={LOGO_URL} alt="" class="fb-avatar-img" width="40" height="40" loading="lazy" />
                       <div class="fb-meta">
                         <strong>{post.autor}</strong>
-                        <span>
-                          {post.fechaPublicacion} · <em class="year-pill">Año {post.anio}</em>
-                        </span>
+                        <span>{post.fechaPublicacion} · <em class="year-pill">Año {post.anio}</em></span>
                       </div>
                     </header>
-
                     <div class="fb-text">
                       <h3>{post.titulo}</h3>
                       <p>{post.descripcion}</p>
                     </div>
-
                     <div class="fb-collage">
                       <div class="fb-left">
-                        {izq.map((foto, idx) => {
-                          const realIdx = Math.max(0, todas.indexOf(foto));
-                          return (
-                            <button
-                              type="button"
-                              class="fb-photo-btn"
-                              data-open-post={post.id}
-                              data-photo-idx={realIdx}
-                              aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}
-                            >
-                              <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
-                            </button>
-                          );
-                        })}
+                        {izq.map((foto, idx) => (
+                          <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}>
+                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                          </button>
+                        ))}
                       </div>
-
                       <div class="fb-right">
                         {der.map((foto, idx) => {
-                          const realIdx = Math.max(0, todas.indexOf(foto));
                           const isLast = idx === der.length - 1 && extra > 0;
                           return (
-                            <button
-                              type="button"
-                              class="fb-photo-btn"
-                              data-open-post={post.id}
-                              data-photo-idx={realIdx}
-                              aria-label={`Abrir álbum de ${post.titulo}`}
-                            >
+                            <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir álbum de ${post.titulo}`}>
                               <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
                               {isLast && <span class="fb-more">+{extra}</span>}
                             </button>
@@ -438,15 +286,9 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                         })}
                       </div>
                     </div>
-
                     <footer class="fb-footer">
                       <span>❤ {post.reacciones}</span>
-                      <button
-                        type="button"
-                        class="fb-open-album"
-                        data-open-post={post.id}
-                        data-photo-idx="0"
-                      >
+                      <button type="button" class="fb-open-album" data-open-post={post.id} data-photo-idx="0">
                         Abrir álbum ({post.totalFotos} fotos) →
                       </button>
                     </footer>
@@ -460,7 +302,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     </div>
   </section>
 
-  <!-- 5. REDES SOCIALES ESTILO VIDRIO iOS -->
+  <!-- 5. REDES SOCIALES iOS -->
   <section class="social-band section">
     <div class="ios-ambient orb-1" aria-hidden="true"></div>
     <div class="ios-ambient orb-2" aria-hidden="true"></div>
@@ -470,8 +312,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
         <span class="eyebrow">Canales Oficiales</span>
         <h2>Conéctate con Nuestra Misión</h2>
         <p class="desktop-social-copy">
-          Sigue nuestras jornadas en Facebook y TikTok. Muy pronto habilitaremos
-          nuestros canales oficiales de Instagram y WhatsApp.
+          Sigue nuestras jornadas en Facebook y TikTok. Muy pronto habilitaremos nuestros canales oficiales de Instagram y WhatsApp.
         </p>
         <p class="mobile-social-copy">
           Sigue nuestras campañas navideñas y jornadas misioneras en nuestros canales activos.
@@ -485,32 +326,16 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
           <div class="social-group">
             {redesMitad.map((red) =>
               red.bloqueada ? (
-                <div
-                  class="social-card ios-glass is-locked"
-                  style={`--brand: ${red.color}`}
-                  aria-disabled="true"
-                >
+                <div class="social-card ios-glass is-locked" style={`--brand: ${red.color}`} aria-disabled="true">
                   <div class="svg-badge locked-badge" aria-hidden="true">
-                    {red.id === "instagram" && (
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
-                      </svg>
-                    )}
-                    {red.id === "whatsapp" && (
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.08.13.08.73-.16 1.41z" />
-                      </svg>
-                    )}
+                    {red.id === "instagram" && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" /></svg>}
+                    {red.id === "whatsapp" && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.08.13.08.73-.16 1.41z" /></svg>}
                   </div>
-
                   <div class="social-info">
                     <div class="title-row">
                       <strong>{red.nombre}</strong>
                       <span class="soon-pill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                         Próximamente
                       </span>
                     </div>
@@ -518,32 +343,16 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                   </div>
                 </div>
               ) : (
-                <a
-                  href={red.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="social-card ios-glass"
-                  style={`--brand: ${red.color}`}
-                >
+                <a href={red.url} target="_blank" rel="noopener noreferrer" class="social-card ios-glass" style={`--brand: ${red.color}`}>
                   <div class="svg-badge" aria-hidden="true">
-                    {red.id === "facebook" && (
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" />
-                      </svg>
-                    )}
-                    {red.id === "tiktok" && (
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.29 6.29 0 0 0 1.81-4.44V8.81a8.26 8.26 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z" />
-                      </svg>
-                    )}
+                    {red.id === "facebook" && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" /></svg>}
+                    {red.id === "tiktok" && <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.29 6.29 0 0 0 1.81-4.44V8.81a8.26 8.26 0 0 0 4.77 1.52V6.89c-.34 0-.67-.07-1-.2z" /></svg>}
                   </div>
-
                   <div class="social-info">
                     <strong>{red.nombre}</strong>
                     <span class="social-handle">{red.usuario}</span>
                     <small>{red.detalle}</small>
                   </div>
-
                   <span class="social-arrow">↗</span>
                 </a>
               )
@@ -554,94 +363,46 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     </div>
   </section>
 
-  <!-- SPOTLIGHT iOS (3 SEGUNDOS HOVER EN PC) -->
+  <!-- SPOTLIGHT 3 SEGUNDOS (PC) -->
   <div class="spotlight-overlay" id="missionSpotlight" aria-hidden="true">
-    <button type="button" class="glass-close" id="spotClose" aria-label="Cerrar vista inmersiva">
-      &times;
-    </button>
-
+    <button type="button" class="glass-close" id="spotClose" aria-label="Cerrar">&times;</button>
     <div class="spotlight-stage">
-      <div class="orbit-col orbit-up">
-        <div class="orbit-track" id="spotPhotosLeft"></div>
-      </div>
-
+      <div class="orbit-col orbit-up"><div class="orbit-track" id="spotPhotosLeft"></div></div>
       <div class="spotlight-center ios-glass-strong">
         <div class="spot-head">
-          <img
-            src={LOGO_URL}
-            alt=""
-            class="fb-avatar-img"
-            width="42"
-            height="42"
-            referrerpolicy="no-referrer"
-          />
-          <div>
-            <strong id="spotAuthor">{IDENTIDAD.nombre}</strong>
-            <span id="spotDate"></span>
-          </div>
+          <img src={LOGO_URL} alt="" class="fb-avatar-img" width="42" height="42" />
+          <div><strong id="spotAuthor">{IDENTIDAD.nombre}</strong><span id="spotDate"></span></div>
         </div>
-
         <span class="modal-year" id="spotYear"></span>
         <h3 id="spotTitle"></h3>
         <p id="spotDesc"></p>
-
         <div class="spot-actions">
-          <button type="button" class="btn btn-gold" id="spotOpenAlbum">
-            Abrir álbum completo
-          </button>
+          <button type="button" class="btn btn-gold" id="spotOpenAlbum">Abrir álbum completo</button>
           <span class="spot-tip">Haz clic en cualquier foto lateral para ampliarla</span>
         </div>
       </div>
-
-      <div class="orbit-col orbit-down">
-        <div class="orbit-track" id="spotPhotosRight"></div>
-      </div>
+      <div class="orbit-col orbit-down"><div class="orbit-track" id="spotPhotosRight"></div></div>
     </div>
   </div>
 
-  <!-- VISOR LIGHTBOX DEL ÁLBUM COMPLETO -->
-  <div
-    class="album-modal"
-    id="albumModal"
-    aria-hidden="true"
-    data-posts={JSON.stringify(POSTS_MISIONES)}
-  >
-    <button type="button" class="glass-close" id="modalClose" aria-label="Cerrar álbum">
-      &times;
-    </button>
-
+  <!-- MODAL ÁLBUM COMPLETO -->
+  <div class="album-modal" id="albumModal" aria-hidden="true" data-posts={JSON.stringify(POSTS_MISIONES)}>
+    <button type="button" class="glass-close" id="modalClose" aria-label="Cerrar">&times;</button>
     <div class="modal-shell">
       <div class="modal-stage" id="modalStage">
-        <button type="button" class="stage-nav prev" id="modalPrev" aria-label="Anterior">
-          &#10094;
-        </button>
+        <button type="button" class="stage-nav prev" id="modalPrev" aria-label="Anterior">&#10094;</button>
         <img id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
-        <button type="button" class="stage-nav next" id="modalNext" aria-label="Siguiente">
-          &#10095;
-        </button>
+        <button type="button" class="stage-nav next" id="modalNext" aria-label="Siguiente">&#10095;</button>
         <span class="photo-counter" id="modalCounter">1 / 1</span>
       </div>
-
       <aside class="modal-sidebar">
         <div class="fb-header">
-          <img
-            src={LOGO_URL}
-            alt=""
-            class="fb-avatar-img"
-            width="40"
-            height="40"
-            referrerpolicy="no-referrer"
-          />
-          <div class="fb-meta">
-            <strong id="modalAuthor">{IDENTIDAD.nombre}</strong>
-            <span id="modalDate"></span>
-          </div>
+          <img src={LOGO_URL} alt="" class="fb-avatar-img" width="40" height="40" />
+          <div class="fb-meta"><strong id="modalAuthor">{IDENTIDAD.nombre}</strong><span id="modalDate"></span></div>
         </div>
-
         <span class="modal-year" id="modalYear"></span>
         <h3 id="modalTitle"></h3>
         <p id="modalDesc"></p>
-
         <div class="modal-thumbs" id="modalThumbs"></div>
       </aside>
     </div>
@@ -649,1185 +410,206 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
 </Layout>
 
 <style>
-  /* 1. HERO CON COLLAGE NÍTIDO Y TRANSPARENCIA EQUILIBRADA */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background: #1b050a;
-    color: #fff;
-    padding: 6.4rem 0 6.8rem;
-    text-align: center;
-  }
-
-  .hero-bg-wall {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.85rem;
-    z-index: 0;
-    opacity: 0.9;
-  }
-
-  .hero-marquee {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .hero-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-  }
-
-  .hero-strip {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding-right: 0.85rem;
-    flex-shrink: 0;
-  }
-
-  .move-left {
-    animation: slideLeft 52s linear infinite;
-  }
-
-  .move-right {
-    animation: slideRight 58s linear infinite;
-  }
-
-  .hero-tile {
-    height: 235px;
-    border-radius: 16px;
-    overflow: hidden;
-    flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-  }
-
+  /* 1. HERO */
+  .hero { position: relative; overflow: hidden; background: #1b050a; color: #fff; padding: 6.4rem 0 6.8rem; text-align: center; }
+  .hero-bg-wall { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.85rem; z-index: 0; opacity: 0.9; }
+  .hero-marquee { width: 100%; overflow: hidden; }
+  .hero-track { display: flex; width: max-content; will-change: transform; }
+  .hero-strip { display: flex; align-items: center; gap: 0.85rem; padding-right: 0.85rem; flex-shrink: 0; }
+  .move-left { animation: slideLeft 64s linear infinite; }
+  .move-right { animation: slideRight 70s linear infinite; }
+  .hero-tile { height: 235px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
   .tile-h { width: 330px; }
   .tile-v { width: 175px; }
-
-  .hero-tile img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.84) saturate(1.06);
-  }
-
-  /* Velo inteligente: bordes casi transparentes para ver las fotos, centro suave para leer */
+  .hero-tile img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.84) saturate(1.06); }
   .hero-tint {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+    position: absolute; inset: 0; z-index: 1;
     background:
-      radial-gradient(
-        ellipse 66% 68% at 50% 50%,
-        rgba(24, 5, 10, 0.82) 0%,
-        rgba(34, 7, 14, 0.6) 48%,
-        rgba(24, 5, 10, 0.24) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(20, 4, 8, 0.45) 0%,
-        rgba(20, 4, 8, 0.12) 25%,
-        rgba(20, 4, 8, 0.12) 75%,
-        rgba(20, 4, 8, 0.58) 100%
-      );
+      radial-gradient(ellipse 66% 68% at 50% 50%, rgba(24, 5, 10, 0.82) 0%, rgba(34, 7, 14, 0.6) 48%, rgba(24, 5, 10, 0.24) 100%),
+      linear-gradient(180deg, rgba(20, 4, 8, 0.45) 0%, rgba(20, 4, 8, 0.12) 25%, rgba(20, 4, 8, 0.12) 75%, rgba(20, 4, 8, 0.58) 100%);
   }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 820px;
-  }
-
-  .hero h1 {
-    color: #fff;
-    font-size: clamp(2.1rem, 4.6vw, 3.55rem);
-    margin-bottom: 1.05rem;
-    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.65);
-  }
-
-  .hero-motto {
-    font-family: "Cinzel", Georgia, serif;
-    font-size: clamp(1.04rem, 1.85vw, 1.28rem);
-    color: #f3dca8;
-    margin-bottom: 0.9rem;
-    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85);
-  }
-
-  .hero-sub {
-    font-size: 1.05rem;
-    color: #fbf4ea;
-    max-width: 660px;
-    margin: 0 auto 2.1rem;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .btn-glass {
-    border: 1.5px solid rgba(243, 220, 168, 0.78);
-    color: #fff;
-    background: rgba(24, 5, 10, 0.48);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-
-  .btn-glass:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
+  .hero-content { position: relative; z-index: 2; max-width: 820px; }
+  .hero h1 { color: #fff; font-size: clamp(2.1rem, 4.6vw, 3.5rem); margin-bottom: 1.05rem; text-shadow: 0 4px 26px rgba(0, 0, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.65); }
+  .hero-motto { font-family: "Cinzel", Georgia, serif; font-size: clamp(1.04rem, 1.85vw, 1.28rem); color: #f3dca8; margin-bottom: 0.9rem; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85); }
+  .hero-sub { font-size: 1.05rem; color: #fbf4ea; max-width: 660px; margin: 0 auto 2.1rem; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .btn-glass { border: 1.5px solid rgba(243, 220, 168, 0.78); color: #fff; background: rgba(24, 5, 10, 0.48); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
 
   /* 2. CONTADORES */
-  .stats-bar {
-    background: var(--surface-alt);
-    border-bottom: 1px solid var(--border);
-    padding: 2.1rem 0;
-  }
+  .stats-bar { background: var(--surface-alt); border-bottom: 1px solid var(--border); padding: 2.1rem 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; text-align: center; }
+  .stat strong { display: block; font-family: "Cinzel", serif; font-size: clamp(1.7rem, 2.8vw, 2.25rem); color: var(--burgundy); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.4rem;
-    text-align: center;
-  }
-
-  .stat strong {
-    display: block;
-    font-family: "Cinzel", serif;
-    font-size: clamp(1.7rem, 2.8vw, 2.25rem);
-    color: var(--burgundy);
-  }
-
-  .stat span {
-    font-size: 0.86rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  /* 3. IDENTIDAD CON SILUETA DORADA DE SAN JOSÉ */
-  .identity-section {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(155deg, #2d0711 0%, #1a0409 62%, #29110a 100%);
-    color: #f5ece1;
-    border-bottom: 3px solid var(--gold);
-  }
-
-  .st-joseph-bg {
-    position: absolute;
-    right: -2%;
-    bottom: -18px;
-    width: clamp(290px, 34vw, 460px);
-    opacity: 0.15;
-    pointer-events: none;
-    z-index: 0;
-    filter: drop-shadow(0 0 32px rgba(198, 151, 73, 0.35));
-  }
-
-  .identity-inner {
-    position: relative;
-    z-index: 1;
-  }
-
+  /* 3. IDENTIDAD */
+  .identity-section { position: relative; overflow: hidden; background: linear-gradient(155deg, #2d0711 0%, #1a0409 62%, #29110a 100%); color: #f5ece1; border-bottom: 3px solid var(--gold); }
+  .st-joseph-bg { position: absolute; right: -2%; bottom: -18px; width: clamp(290px, 34vw, 460px); opacity: 0.15; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 32px rgba(198, 151, 73, 0.35)); }
+  .identity-inner { position: relative; z-index: 1; }
   .identity-head h2 { color: #fff; }
   .identity-head p { color: #dfd2c2; }
-
-  .mv-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 1.8rem;
-  }
-
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(20px) saturate(170%);
-    -webkit-backdrop-filter: blur(20px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 22px;
-    padding: 2rem;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
-
-  .panel-tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    background: rgba(198, 151, 73, 0.18);
-    border: 1px solid rgba(198, 151, 73, 0.45);
-    padding: 0.28rem 0.8rem;
-    border-radius: 999px;
-    margin-bottom: 0.9rem;
-  }
-
-  .glass-panel h3 {
-    color: #fff;
-    font-size: 1.35rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .glass-panel p {
-    color: #e4d8c9;
-    font-size: 0.95rem;
-    margin-bottom: 0.85rem;
-  }
-
+  .mv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 1.8rem; }
+  .glass-panel { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 2rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+  .panel-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); background: rgba(198, 151, 73, 0.18); border: 1px solid rgba(198, 151, 73, 0.45); padding: 0.28rem 0.8rem; border-radius: 999px; margin-bottom: 0.9rem; }
+  .glass-panel h3 { color: #fff; font-size: 1.35rem; margin-bottom: 0.9rem; }
+  .glass-panel p { color: #e4d8c9; font-size: 0.95rem; margin-bottom: 0.85rem; }
   .glass-panel p:last-child { margin-bottom: 0; }
-
-  .heart-banner {
-    position: relative;
-    text-align: center;
-    padding: 1.8rem 2rem;
-    border-radius: 20px;
-    background: rgba(198, 151, 73, 0.12);
-    border: 1px solid rgba(231, 207, 160, 0.35);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    margin-bottom: 2.2rem;
-  }
-
-  .quote-mark {
-    font-family: Georgia, serif;
-    font-size: 2.6rem;
-    line-height: 0.6;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .heart-banner p {
-    font-family: "Cinzel", Georgia, serif;
-    font-size: clamp(1rem, 1.9vw, 1.28rem);
-    color: #fff;
-    max-width: 780px;
-    margin: 0 auto 0.6rem;
-  }
-
-  .heart-banner cite {
-    font-style: normal;
-    font-size: 0.82rem;
-    color: var(--gold-light);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .values-title {
-    text-align: center;
-    color: var(--gold-light);
-    font-size: 1.15rem;
-    margin-bottom: 1.1rem;
-  }
-
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.9rem;
-  }
-
-  .value-chip {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.9rem 1.15rem;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .value-chip:hover {
-    transform: translateY(-2px);
-    border-color: var(--gold);
-  }
-
-  .val-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(198, 151, 73, 0.18);
-    border: 1px solid rgba(198, 151, 73, 0.45);
-    color: var(--gold-light);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
+  .heart-banner { position: relative; text-align: center; padding: 1.8rem 2rem; border-radius: 20px; background: rgba(198, 151, 73, 0.12); border: 1px solid rgba(231, 207, 160, 0.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); margin-bottom: 2.2rem; }
+  .quote-mark { font-family: Georgia, serif; font-size: 2.6rem; line-height: 0.6; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+  .heart-banner p { font-family: "Cinzel", Georgia, serif; font-size: clamp(1rem, 1.9vw, 1.28rem); color: #fff; max-width: 780px; margin: 0 auto 0.6rem; }
+  .heart-banner cite { font-style: normal; font-size: 0.82rem; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; }
+  .values-title { text-align: center; color: var(--gold-light); font-size: 1.15rem; margin-bottom: 1.1rem; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+  .value-chip { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.15rem; border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); transition: transform 0.2s ease, border-color 0.2s ease; }
+  .value-chip:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .val-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(198, 151, 73, 0.18); border: 1px solid rgba(198, 151, 73, 0.45); color: var(--gold-light); display: grid; place-items: center; flex-shrink: 0; }
   .val-icon svg { width: 18px; height: 18px; }
+  .value-chip strong { font-size: 0.92rem; color: #fff; font-weight: 600; }
 
-  .value-chip strong {
-    font-size: 0.92rem;
-    color: #fff;
-    font-weight: 600;
-  }
-
-  /* 4. RUTA DE LUGARES + MURO HORIZONTAL */
-  .wall-section {
-    background: linear-gradient(180deg, var(--bg) 0%, #efe5d5 100%);
-    overflow: hidden;
-  }
-
-  .places-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.15rem;
-    margin-bottom: 1.8rem;
-  }
-
-  .place-card {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--gold);
-    border-radius: 16px;
-    padding: 1.25rem 1.35rem;
-    box-shadow: 0 10px 26px rgba(45, 18, 22, 0.06);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .place-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px rgba(45, 18, 22, 0.11);
-  }
-
-  .place-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.55rem;
-  }
-
-  .place-year {
-    font-family: "Cinzel", Georgia, serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--burgundy);
-    background: rgba(198, 151, 73, 0.2);
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-  }
-
-  .pin-icon {
-    width: 19px;
-    height: 19px;
-    color: var(--gold);
-  }
-
-  .place-card h3 {
-    font-size: 1.06rem;
-    color: var(--burgundy-dark);
-    margin-bottom: 0.2rem;
-  }
-
-  .place-region {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    margin-bottom: 0.45rem;
-  }
-
-  .place-card p {
-    font-size: 0.86rem;
-    color: var(--muted);
-    line-height: 1.45;
-  }
-
-  .mobile-hint,
-  .mobile-social-copy {
-    display: none;
-  }
-
-  .wall-controls {
-    margin-bottom: 1.4rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .glass-pill-btn {
-    padding: 0.55rem 1.25rem;
-    border-radius: 999px;
-    border: 1px solid rgba(198, 151, 73, 0.55);
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--burgundy-dark);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .glass-pill-btn:hover {
-    background: var(--burgundy);
-    color: #fff;
-    border-color: var(--burgundy);
-  }
-
-  .control-link {
-    font-weight: 600;
-    color: var(--burgundy);
-    font-size: 0.94rem;
-  }
-
-  .fb-wall {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
-    padding: 0.5rem 0 1rem;
-  }
-
-  .fb-row {
-    width: 100%;
-    overflow: hidden;
-    padding: 0.45rem 0;
-  }
-
-  .fb-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-  }
-
-  .fb-group {
-    display: flex;
-    gap: 1.4rem;
-    padding-right: 1.4rem;
-    flex-shrink: 0;
-  }
-
-  .dir-left .fb-track { animation: slideLeft 56s linear infinite; }
-  .dir-right .fb-track { animation: slideRight 62s linear infinite; }
-
-  .fb-row.row-paused .fb-track,
-  .fb-wall.all-paused .fb-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes slideLeft {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
-
-  @keyframes slideRight {
-    from { transform: translate3d(-50%, 0, 0); }
-    to { transform: translate3d(0, 0, 0); }
-  }
-
-  .fb-card {
-    position: relative;
-    width: 390px;
-    flex-shrink: 0;
-    background: rgba(26, 19, 22, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    color: #f4ece3;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 14px 32px rgba(32, 10, 15, 0.2);
-    transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease, border-color 0.3s ease;
-  }
-
-  .fb-wall.has-focus .fb-card:not(.is-focused) {
-    opacity: 0.32;
-    filter: blur(1.5px) saturate(0.7);
-    transform: scale(0.97);
-  }
-
-  .fb-card.is-focused {
-    border-color: var(--gold);
-    transform: translateY(-4px) scale(1.015);
-    box-shadow: 0 22px 44px rgba(59, 10, 20, 0.35);
-    z-index: 5;
-  }
-
-  .hold-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: rgba(255, 255, 255, 0.08);
-    z-index: 4;
-    overflow: hidden;
-  }
-
-  .hold-bar span {
-    display: block;
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold), #ffe09e);
-  }
-
-  .fb-card.is-charging .hold-bar span {
-    width: 100%;
-    transition: width 3s linear;
-  }
-
-  .fb-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.95rem 1rem 0.55rem;
-  }
-
-  .fb-avatar-img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid var(--gold);
-    background: #2b0710;
-    flex-shrink: 0;
-  }
-
-  .fb-meta strong {
-    display: block;
-    font-size: 0.92rem;
-    color: #fff;
-    line-height: 1.2;
-  }
-
-  .fb-meta span {
-    font-size: 0.75rem;
-    color: #c7bbb0;
-  }
-
-  .year-pill {
-    font-style: normal;
-    color: var(--gold-light);
-    font-weight: 700;
-  }
-
+  /* 4. MURO HORIZONTAL */
+  .wall-section { background: linear-gradient(180deg, var(--bg) 0%, #efe5d5 100%); overflow: hidden; }
+  .mobile-hint, .mobile-social-copy { display: none; }
+  .fb-wall { display: flex; flex-direction: column; gap: 1.5rem; width: 100%; padding: 0.5rem 0 1rem; }
+  .fb-row { width: 100%; overflow: hidden; padding: 0.45rem 0; }
+  .fb-track { display: flex; width: max-content; will-change: transform; }
+  .fb-group { display: flex; gap: 1.4rem; padding-right: 1.4rem; flex-shrink: 0; }
+  .dir-left .fb-track { animation: slideLeft 68s linear infinite; }
+  .dir-right .fb-track { animation: slideRight 74s linear infinite; }
+  .fb-row.row-paused .fb-track { animation-play-state: paused; }
+  @keyframes slideLeft { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+  @keyframes slideRight { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+  .fb-card { position: relative; width: 390px; flex-shrink: 0; background: rgba(26, 19, 22, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #f4ece3; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; overflow: hidden; box-shadow: 0 14px 32px rgba(32, 10, 15, 0.2); transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease, border-color 0.3s ease; }
+  .fb-wall.has-focus .fb-card:not(.is-focused) { opacity: 0.32; filter: blur(1.5px) saturate(0.7); transform: scale(0.97); }
+  .fb-card.is-focused { border-color: var(--gold); transform: translateY(-4px) scale(1.015); box-shadow: 0 22px 44px rgba(59, 10, 20, 0.35); z-index: 5; }
+  .hold-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255, 255, 255, 0.08); z-index: 4; overflow: hidden; }
+  .hold-bar span { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--gold), #ffe09e); }
+  .fb-card.is-charging .hold-bar span { width: 100%; transition: width 3s linear; }
+  .fb-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1rem 0.55rem; }
+  .fb-avatar-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #2b0710; flex-shrink: 0; }
+  .fb-meta strong { display: block; font-size: 0.92rem; color: #fff; line-height: 1.2; }
+  .fb-meta span { font-size: 0.75rem; color: #c7bbb0; }
+  .year-pill { font-style: normal; color: var(--gold-light); font-weight: 700; }
   .fb-text { padding: 0 1rem 0.8rem; }
-
-  .fb-text h3 {
-    color: var(--gold-light);
-    font-size: 1rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .fb-text p {
-    font-size: 0.84rem;
-    color: #dfd5ca;
-    line-height: 1.42;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .fb-collage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    height: 245px;
-    background: #120d0e;
-  }
-
-  .fb-left {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 3px;
-  }
-
-  .fb-right {
-    display: grid;
-    grid-template-rows: 1fr 1fr 1fr;
-    gap: 3px;
-  }
-
-  .fb-photo-btn {
-    position: relative;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    overflow: hidden;
-    background: #0d090a;
-    width: 100%;
-    height: 100%;
-  }
-
-  .fb-photo-btn img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-
+  .fb-text h3 { color: var(--gold-light); font-size: 1rem; margin-bottom: 0.25rem; }
+  .fb-text p { font-size: 0.84rem; color: #dfd5ca; line-height: 1.44; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .fb-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 245px; background: #120d0e; }
+  .fb-left { display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .fb-right { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 3px; }
+  .fb-photo-btn { position: relative; border: none; padding: 0; cursor: pointer; overflow: hidden; background: #0d090a; width: 100%; height: 100%; }
+  .fb-photo-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
   .fb-photo-btn:hover img { transform: scale(1.06); }
-
-  .fb-more {
-    position: absolute;
-    inset: 0;
-    background: rgba(18, 6, 9, 0.68);
-    color: #fff;
-    font-size: 1.45rem;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-  }
-
-  .fb-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.65rem 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.8rem;
-    color: #cbbdb0;
-  }
-
-  .fb-open-album {
-    background: none;
-    border: none;
-    color: var(--gold-light);
-    font-weight: 600;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-
+  .fb-more { position: absolute; inset: 0; background: rgba(18, 6, 9, 0.68); color: #fff; font-size: 1.45rem; font-weight: 700; display: grid; place-items: center; }
+  .fb-footer { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.8rem; color: #cbbdb0; }
+  .fb-open-album { background: none; border: none; color: var(--gold-light); font-weight: 600; font-size: 0.8rem; cursor: pointer; }
   .fb-open-album:hover { text-decoration: underline; }
 
-  /* 5. REDES SOCIALES ESTILO iOS */
-  .social-band {
-    position: relative;
-    background: linear-gradient(145deg, #2a0710 0%, #140509 55%, #2b130a 100%);
-    color: #fff;
-    border-top: 3px solid var(--gold);
-    overflow: hidden;
-  }
-
-  .ios-ambient {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(85px);
-    pointer-events: none;
-    opacity: 0.45;
-  }
-
-  .orb-1 {
-    width: 340px;
-    height: 340px;
-    background: #c69749;
-    top: -90px;
-    left: 12%;
-  }
-
-  .orb-2 {
-    width: 380px;
-    height: 380px;
-    background: #1877f2;
-    bottom: -140px;
-    right: 10%;
-    opacity: 0.3;
-  }
-
+  /* 5. REDES iOS */
+  .social-band { position: relative; background: linear-gradient(145deg, #2a0710 0%, #140509 55%, #2b130a 100%); color: #fff; border-top: 3px solid var(--gold); overflow: hidden; }
+  .ios-ambient { position: absolute; border-radius: 50%; filter: blur(85px); pointer-events: none; opacity: 0.45; }
+  .orb-1 { width: 340px; height: 340px; background: #c69749; top: -90px; left: 12%; }
+  .orb-2 { width: 380px; height: 380px; background: #1877f2; bottom: -140px; right: 10%; opacity: 0.3; }
   .social-head { position: relative; z-index: 2; }
   .social-band h2 { color: #fff; }
   .social-band .section-header p { color: #e4d7c7; }
-
-  .social-marquee {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    overflow: hidden;
-    padding: 1rem 0 1.4rem;
-  }
-
-  .social-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-    animation: slideLeft 36s linear infinite;
-  }
-
+  .social-marquee { position: relative; z-index: 2; width: 100%; overflow: hidden; padding: 1rem 0 1.4rem; }
+  .social-track { display: flex; width: max-content; will-change: transform; animation: slideLeft 42s linear infinite; }
   .social-marquee:hover .social-track { animation-play-state: paused; }
-
-  .social-group {
-    display: flex;
-    gap: 1.4rem;
-    padding-right: 1.4rem;
-    flex-shrink: 0;
-  }
-
-  .ios-glass {
-    background: rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow:
-      0 14px 34px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
-
-  .social-card {
-    width: 325px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.15rem 1.35rem;
-    border-radius: 22px;
-    color: #fff;
-    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-  }
-
-  .social-card:not(.is-locked):hover {
-    transform: translateY(-6px);
-    border-color: var(--brand);
-    box-shadow:
-      0 18px 36px color-mix(in srgb, var(--brand) 38%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  }
-
-  .social-card.is-locked {
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(255, 255, 255, 0.12);
-    opacity: 0.72;
-    cursor: not-allowed;
-  }
-
-  .svg-badge {
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--brand) 25%, rgba(255, 255, 255, 0.08));
-    border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.3));
-    color: #fff;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    transition: transform 0.25s ease, background 0.25s ease;
-  }
-
+  .social-group { display: flex; gap: 1.4rem; padding-right: 1.4rem; flex-shrink: 0; }
+  .ios-glass { background: rgba(255, 255, 255, 0.09); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+  .social-card { width: 325px; flex-shrink: 0; display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.35rem; border-radius: 22px; color: #fff; transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease; }
+  .social-card:not(.is-locked):hover { transform: translateY(-6px); border-color: var(--brand); box-shadow: 0 18px 36px color-mix(in srgb, var(--brand) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+  .social-card.is-locked { background: rgba(255, 255, 255, 0.045); border-color: rgba(255, 255, 255, 0.12); opacity: 0.72; cursor: not-allowed; }
+  .svg-badge { width: 54px; height: 54px; border-radius: 16px; background: color-mix(in srgb, var(--brand) 25%, rgba(255, 255, 255, 0.08)); border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.3)); color: #fff; display: grid; place-items: center; flex-shrink: 0; transition: transform 0.25s ease, background 0.25s ease; }
   .svg-badge svg { width: 26px; height: 26px; }
-
-  .social-card:not(.is-locked):hover .svg-badge {
-    transform: scale(1.08) rotate(-4deg);
-    background: var(--brand);
-  }
-
-  .locked-badge {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.55);
-  }
-
-  .social-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.2rem;
-  }
-
+  .social-card:not(.is-locked):hover .svg-badge { transform: scale(1.08) rotate(-4deg); background: var(--brand); }
+  .locked-badge { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.55); }
+  .social-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .title-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
   .social-info strong { font-family: "Cinzel", serif; font-size: 1rem; }
   .social-handle { font-size: 0.82rem; color: var(--gold-light); font-weight: 600; }
   .social-info small { font-size: 0.78rem; color: #d6c8b8; line-height: 1.35; }
-
-  .soon-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--gold-light);
-  }
-
+  .soon-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.68rem; font-weight: 600; color: var(--gold-light); }
   .soon-pill svg { width: 11px; height: 11px; }
   .social-arrow { font-size: 1.2rem; color: var(--gold-light); }
 
-  /* SPOTLIGHT INMERSIVO DE 3 SEGUNDOS */
-  .spotlight-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1100;
-    background: rgba(14, 5, 8, 0.74);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-  }
-
-  .spotlight-overlay.open {
-    display: flex;
-    animation: spotFade 0.35s ease;
-  }
-
-  @keyframes spotFade {
-    from { opacity: 0; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  .glass-close {
-    position: fixed;
-    top: 1.1rem;
-    right: 1.1rem;
-    z-index: 30;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #fff;
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .glass-close:hover {
-    background: var(--gold);
-    color: #1f1406;
-  }
-
-  .spotlight-stage {
-    width: min(1220px, 100%);
-    height: min(84vh, 690px);
-    display: grid;
-    grid-template-columns: 230px 1fr 230px;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  .orbit-col {
-    height: 100%;
-    overflow: hidden;
-    border-radius: 20px;
-  }
-
-  .orbit-track {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    will-change: transform;
-  }
-
-  .orbit-up .orbit-track { animation: orbitUp 22s linear infinite; }
-  .orbit-down .orbit-track { animation: orbitDown 24s linear infinite; }
+  /* SPOTLIGHT Y MODAL */
+  .spotlight-overlay, .album-modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
+  .spotlight-overlay { z-index: 1100; background: rgba(14, 5, 8, 0.74); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); padding: 1.5rem; }
+  .spotlight-overlay.open, .album-modal.open { display: flex; }
+  .spotlight-overlay.open { animation: spotFade 0.35s ease; }
+  @keyframes spotFade { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+  .glass-close { position: fixed; top: 1.1rem; right: 1.1rem; z-index: 30; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); color: #fff; font-size: 1.5rem; cursor: pointer; }
+  .glass-close:hover { background: var(--gold); color: #1f1406; }
+  .spotlight-stage { width: min(1220px, 100%); height: min(84vh, 690px); display: grid; grid-template-columns: 230px 1fr 230px; gap: 2rem; align-items: center; }
+  .orbit-col { height: 100%; overflow: hidden; border-radius: 20px; }
+  .orbit-track { display: flex; flex-direction: column; gap: 1rem; will-change: transform; }
+  .orbit-up .orbit-track { animation: orbitUp 24s linear infinite; }
+  .orbit-down .orbit-track { animation: orbitDown 26s linear infinite; }
   .orbit-col:hover .orbit-track { animation-play-state: paused; }
-
-  @keyframes orbitUp {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(0, -50%, 0); }
-  }
-
-  @keyframes orbitDown {
-    from { transform: translate3d(0, -50%, 0); }
-    to { transform: translate3d(0, 0, 0); }
-  }
-
-  .orbit-track :global(.orbit-photo) {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 0;
-    background: none;
-    cursor: pointer;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-    transition: transform 0.25s ease, border-color 0.25s ease;
-  }
-
-  .orbit-track :global(.orbit-photo:hover) {
-    transform: scale(1.04);
-    border-color: var(--gold);
-  }
-
-  .orbit-track :global(.orbit-photo img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .ios-glass-strong {
-    background: rgba(34, 16, 20, 0.62);
-    backdrop-filter: blur(30px) saturate(190%);
-    -webkit-backdrop-filter: blur(30px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow:
-      0 24px 60px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  }
-
-  .spotlight-center {
-    padding: 2.3rem;
-    border-radius: 28px;
-    color: #fff;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .spot-head {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: left;
-    margin-bottom: 1.2rem;
-  }
-
+  @keyframes orbitUp { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+  @keyframes orbitDown { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+  .orbit-track :global(.orbit-photo) { width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); padding: 0; background: none; cursor: pointer; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease, border-color 0.25s ease; }
+  .orbit-track :global(.orbit-photo:hover) { transform: scale(1.04); border-color: var(--gold); }
+  .orbit-track :global(.orbit-photo img) { width: 100%; height: 100%; object-fit: cover; }
+  .ios-glass-strong { background: rgba(34, 16, 20, 0.62); backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.26); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .spotlight-center { padding: 2.3rem; border-radius: 28px; color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .spot-head { display: flex; align-items: center; gap: 0.75rem; text-align: left; margin-bottom: 1.2rem; }
   .spot-head strong { display: block; font-size: 0.95rem; }
   .spot-head span { font-size: 0.78rem; color: #d7c9bc; }
+  .spotlight-center h3 { color: #fff; font-size: clamp(1.45rem, 2.5vw, 2rem); margin: 0.85rem 0 0.8rem; }
+  .spotlight-center p { color: #ebe0d4; font-size: 1rem; line-height: 1.7; max-width: 520px; margin-bottom: 1.8rem; }
+  .spot-actions { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .spot-tip { font-size: 0.8rem; color: var(--gold-light); opacity: 0.9; }
 
-  .spotlight-center h3 {
-    color: #fff;
-    font-size: clamp(1.45rem, 2.5vw, 2rem);
-    margin: 0.85rem 0 0.8rem;
-  }
-
-  .spotlight-center p {
-    color: #ebe0d4;
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 520px;
-    margin-bottom: 1.8rem;
-  }
-
-  .spot-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .spot-tip {
-    font-size: 0.8rem;
-    color: var(--gold-light);
-    opacity: 0.9;
-  }
-
-  /* MODAL ÁLBUM COMPLETO */
-  .album-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1200;
-    background: rgba(12, 5, 7, 0.92);
-    backdrop-filter: blur(14px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.2rem;
-  }
-
-  .album-modal.open { display: flex; }
-
-  .modal-shell {
-    width: min(1150px, 100%);
-    height: min(86vh, 720px);
-    background: rgba(23, 17, 19, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 22px;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.65fr 1fr;
-  }
-
-  .modal-stage {
-    position: relative;
-    background: #090607;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-
-  .modal-stage img {
-    max-width: 100%;
-    max-height: 78vh;
-    object-fit: contain;
-    border-radius: 10px;
-  }
-
-  .stage-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    font-size: 1.3rem;
-    cursor: pointer;
-  }
-
+  .album-modal { z-index: 1200; background: rgba(12, 5, 7, 0.92); backdrop-filter: blur(14px); padding: 1.2rem; }
+  .modal-shell { width: min(1150px, 100%); height: min(86vh, 720px); background: rgba(23, 17, 19, 0.95); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 1.65fr 1fr; }
+  .modal-stage { position: relative; background: #090607; display: grid; place-items: center; padding: 1rem; overflow: hidden; touch-action: pan-y; }
+  .modal-stage img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; }
+  .stage-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); color: #fff; font-size: 1.3rem; cursor: pointer; }
   .stage-nav.prev { left: 1rem; }
   .stage-nav.next { right: 1rem; }
-
-  .photo-counter {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(8px);
-    color: var(--gold-light);
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-
-  .modal-sidebar {
-    padding: 1.4rem;
-    color: #f0e6db;
-    overflow-y: auto;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .modal-sidebar .fb-header {
-    padding: 0 0 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .modal-year {
-    display: inline-block;
-    padding: 0.25rem 0.8rem;
-    border-radius: 999px;
-    background: rgba(198, 151, 73, 0.2);
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
+  .photo-counter { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px); color: var(--gold-light); padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+  .modal-sidebar { padding: 1.4rem; color: #f0e6db; overflow-y: auto; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+  .modal-sidebar .fb-header { padding: 0 0 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .modal-year { display: inline-block; padding: 0.25rem 0.8rem; border-radius: 999px; background: rgba(198, 151, 73, 0.2); border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.78rem; font-weight: 700; }
   .modal-sidebar .modal-year { margin-top: 1rem; }
+  .modal-sidebar h3 { color: #fff; margin: 0.75rem 0 0.55rem; font-size: 1.3rem; }
+  .modal-sidebar p { color: #d6cac0; font-size: 0.92rem; margin-bottom: 1.3rem; }
+  .modal-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+  .modal-thumbs :global(img) { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; transition: opacity 0.2s ease, border-color 0.2s ease; }
+  .modal-thumbs :global(img.active), .modal-thumbs :global(img:hover) { opacity: 1; border-color: var(--gold); }
 
-  .modal-sidebar h3 {
-    color: #fff;
-    margin: 0.75rem 0 0.55rem;
-    font-size: 1.3rem;
-  }
-
-  .modal-sidebar p {
-    color: #d6cac0;
-    font-size: 0.92rem;
-    margin-bottom: 1.3rem;
-  }
-
-  .modal-thumbs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.45rem;
-  }
-
-  .modal-thumbs :global(img) {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 8px;
-    cursor: pointer;
-    opacity: 0.6;
-    border: 2px solid transparent;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
-  }
-
-  .modal-thumbs :global(img.active),
-  .modal-thumbs :global(img:hover) {
-    opacity: 1;
-    border-color: var(--gold);
-  }
-
-  /* RESPONSIVE */
   @media (max-width: 900px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .mv-grid, .places-grid { grid-template-columns: 1fr; }
+    .mv-grid { grid-template-columns: 1fr; }
     .values-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 768px) {
     .hero { padding: 4.5rem 0 4.8rem; }
-
-    .desktop-only-row,
-    .desktop-hint,
-    .desktop-social-copy,
-    .social-card.is-locked {
-      display: none;
-    }
-
-    .mobile-hint,
-    .mobile-social-copy {
-      display: block;
-    }
-
-    .st-joseph-bg {
-      right: 50%;
-      transform: translateX(50%);
-      width: 280px;
-      opacity: 0.1;
-    }
-
+    .desktop-only-row, .desktop-hint, .desktop-social-copy, .social-card.is-locked { display: none; }
+    .mobile-hint, .mobile-social-copy { display: block; }
+    .st-joseph-bg { right: 50%; transform: translateX(50%); width: 280px; opacity: 0.1; }
     .glass-panel { padding: 1.45rem; }
     .heart-banner { padding: 1.4rem 1.25rem; }
     .values-grid { grid-template-columns: 1fr; }
-
     .hero-tile { height: 155px; }
     .tile-h { width: 225px; }
     .tile-v { width: 120px; }
-
     .fb-card { width: 295px; }
     .fb-collage { height: 200px; }
-    .dir-left .fb-track { animation-duration: 34s; }
-
-    .social-track { animation-duration: 20s; }
+    .dir-left .fb-track { animation-duration: 42s; }
+    .social-track { animation-duration: 24s; }
     .social-card { width: 275px; }
-
     .album-modal { padding: 0.6rem; }
-
-    .modal-shell {
-      grid-template-columns: 1fr;
-      height: 92vh;
-      overflow-y: auto;
-    }
-
+    .modal-shell { grid-template-columns: 1fr; height: 92vh; overflow-y: auto; }
     .modal-stage { min-height: 46vh; }
     .stage-nav { width: 38px; height: 38px; font-size: 1.1rem; }
   }
 </style>
 
 <script>
-  // 1. Contadores animados
+  // 1. Contadores animados con velocidad lenta y curva suave (2.6 segundos)
   const counters = document.querySelectorAll(".counter");
   const counterObserver = new IntersectionObserver(
     (entries) => {
@@ -1838,15 +620,17 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
         const start = Number(el.getAttribute("data-start") || 0);
         const prefix = el.getAttribute("data-prefix") || "";
         const suffix = el.getAttribute("data-suffix") || "";
-        let current = start;
-        const step = Math.max(1, Math.ceil((target - start) / 40));
+        const duration = 2600;
+        const startTime = performance.now();
 
-        const tick = () => {
-          current = Math.min(target, current + step);
-          el.textContent = `${prefix}${current}${suffix}`;
-          if (current < target) requestAnimationFrame(tick);
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(start + (target - start) * eased);
+          el.textContent = `${prefix}${value}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
         };
-        tick();
+        requestAnimationFrame(tick);
         counterObserver.unobserve(el);
       });
     },
@@ -1854,16 +638,8 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
   );
   counters.forEach((c) => counterObserver.observe(c));
 
-  // 2. Pausar/reanudar muro
+  // 2. Spotlight (3s PC) + Álbum completo
   const fbWall = document.getElementById("fbWall");
-  const toggleBtn = document.getElementById("toggleMotion");
-
-  toggleBtn?.addEventListener("click", () => {
-    const paused = fbWall?.classList.toggle("all-paused");
-    toggleBtn.textContent = paused ? "▶ Reanudar filas" : "⏸ Pausar filas";
-  });
-
-  // 3. Visor Spotlight (3s PC) + Álbum completo
   const modal = document.getElementById("albumModal");
   const posts = JSON.parse(modal?.getAttribute("data-posts") || "[]");
 
@@ -1897,10 +673,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > 768;
 
   function clearHoverState() {
-    if (holdTimer) {
-      clearTimeout(holdTimer);
-      holdTimer = null;
-    }
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
     fbWall?.classList.remove("has-focus");
     document.querySelectorAll(".fb-row.row-paused").forEach((r) => r.classList.remove("row-paused"));
     document.querySelectorAll(".fb-card.is-focused, .fb-card.is-charging").forEach((c) => {
@@ -1912,18 +685,13 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     if (!container) return;
     container.innerHTML = "";
     const list = reverse ? [...fotos].reverse() : fotos;
-    const loopList = [...list, ...list];
-
-    loopList.forEach((src) => {
+    [...list, ...list].forEach((src) => {
       const realIdx = fotos.indexOf(src);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "orbit-photo";
       btn.innerHTML = `<img src="${src}" alt="Foto de misión" referrerpolicy="no-referrer" />`;
-      btn.addEventListener("click", () => {
-        closeSpotlight();
-        openPost(postId, realIdx);
-      });
+      btn.addEventListener("click", () => { closeSpotlight(); openPost(postId, realIdx); });
       container.appendChild(btn);
     });
   }
@@ -1931,17 +699,14 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
   function openSpotlight(postId) {
     const post = posts.find((p) => p.id === postId);
     if (!post || !spotlight) return;
-
     spotlightPostId = post.id;
     if (spotAuthor) spotAuthor.textContent = post.autor;
     if (spotDate) spotDate.textContent = post.fechaPublicacion;
     if (spotYear) spotYear.textContent = `Misión · Año ${post.anio}`;
     if (spotTitle) spotTitle.textContent = post.titulo;
     if (spotDesc) spotDesc.textContent = post.descripcion;
-
     buildOrbitPhotos(spotPhotosLeft, post.fotos, post.id, false);
     buildOrbitPhotos(spotPhotosRight, post.fotos, post.id, true);
-
     spotlight.classList.add("open");
     spotlight.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -1956,36 +721,22 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
 
   document.querySelectorAll(".fb-card").forEach((card) => {
     card.addEventListener("mouseenter", () => {
-      if (!isDesktopPointer() || spotlight?.classList.contains("open") || modal?.classList.contains("open")) {
-        return;
-      }
-
+      if (!isDesktopPointer() || spotlight?.classList.contains("open") || modal?.classList.contains("open")) return;
       clearHoverState();
-      const row = card.closest(".fb-row");
-      row?.classList.add("row-paused");
+      card.closest(".fb-row")?.classList.add("row-paused");
       fbWall?.classList.add("has-focus");
       card.classList.add("is-focused");
-
       requestAnimationFrame(() => card.classList.add("is-charging"));
-
       const postId = card.getAttribute("data-post-id");
-      holdTimer = setTimeout(() => {
-        openSpotlight(postId);
-      }, 3000);
+      holdTimer = setTimeout(() => openSpotlight(postId), 3000);
     });
-
     card.addEventListener("mouseleave", () => {
-      if (!spotlight?.classList.contains("open")) {
-        clearHoverState();
-      }
+      if (!spotlight?.classList.contains("open")) clearHoverState();
     });
   });
 
   document.getElementById("spotClose")?.addEventListener("click", closeSpotlight);
-  spotlight?.addEventListener("click", (e) => {
-    if (e.target === spotlight) closeSpotlight();
-  });
-
+  spotlight?.addEventListener("click", (e) => { if (e.target === spotlight) closeSpotlight(); });
   spotOpenAlbum?.addEventListener("click", () => {
     if (!spotlightPostId) return;
     const id = spotlightPostId;
@@ -1997,21 +748,16 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     if (!activePost || !modalImg) return;
     const total = activePost.fotos.length;
     activePhotoIdx = (activePhotoIdx + total) % total;
-
     modalImg.setAttribute("src", activePost.fotos[activePhotoIdx]);
     modalImg.setAttribute("alt", `${activePost.titulo} (${activePhotoIdx + 1})`);
     if (modalCounter) modalCounter.textContent = `${activePhotoIdx + 1} / ${total}`;
-
-    modalThumbs?.querySelectorAll("img").forEach((img, idx) => {
-      img.classList.toggle("active", idx === activePhotoIdx);
-    });
+    modalThumbs?.querySelectorAll("img").forEach((img, idx) => img.classList.toggle("active", idx === activePhotoIdx));
   }
 
   function openPost(postId, startIdx = 0) {
     clearHoverState();
     activePost = posts.find((p) => p.id === postId);
     if (!activePost || !modal) return;
-
     activePhotoIdx = Number(startIdx) || 0;
     if (modalAuthor) modalAuthor.textContent = activePost.autor;
     if (modalDate) modalDate.textContent = activePost.fechaPublicacion;
@@ -2026,10 +772,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
         thumb.src = src;
         thumb.alt = `Miniatura ${idx + 1}`;
         thumb.referrerPolicy = "no-referrer";
-        thumb.addEventListener("click", () => {
-          activePhotoIdx = idx;
-          renderModalPhoto();
-        });
+        thumb.addEventListener("click", () => { activePhotoIdx = idx; renderModalPhoto(); });
         modalThumbs.appendChild(thumb);
       });
     }
@@ -2047,58 +790,30 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
   }
 
   document.querySelectorAll("[data-open-post]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openPost(btn.getAttribute("data-open-post"), btn.getAttribute("data-photo-idx"));
-    });
+    btn.addEventListener("click", () => openPost(btn.getAttribute("data-open-post"), btn.getAttribute("data-photo-idx")));
   });
 
   document.getElementById("modalClose")?.addEventListener("click", closeModal);
-  document.getElementById("modalPrev")?.addEventListener("click", () => {
-    activePhotoIdx -= 1;
-    renderModalPhoto();
-  });
-  document.getElementById("modalNext")?.addEventListener("click", () => {
-    activePhotoIdx += 1;
-    renderModalPhoto();
-  });
+  document.getElementById("modalPrev")?.addEventListener("click", () => { activePhotoIdx -= 1; renderModalPhoto(); });
+  document.getElementById("modalNext")?.addEventListener("click", () => { activePhotoIdx += 1; renderModalPhoto(); });
 
   let touchStartX = 0;
-  modalStage?.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-    },
-    { passive: true }
-  );
+  modalStage?.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  modalStage?.addEventListener("touchend", (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) < 40) return;
+    activePhotoIdx += diff > 0 ? 1 : -1;
+    renderModalPhoto();
+  }, { passive: true });
 
-  modalStage?.addEventListener(
-    "touchend",
-    (e) => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) < 40) return;
-      activePhotoIdx += diff > 0 ? 1 : -1;
-      renderModalPhoto();
-    },
-    { passive: true }
-  );
-
-  modal?.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
+  modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (modal?.classList.contains("open")) closeModal();
       else if (spotlight?.classList.contains("open")) closeSpotlight();
     }
     if (!modal?.classList.contains("open")) return;
-    if (e.key === "ArrowLeft") {
-      activePhotoIdx -= 1;
-      renderModalPhoto();
-    }
-    if (e.key === "ArrowRight") {
-      activePhotoIdx += 1;
-      renderModalPhoto();
-    }
+    if (e.key === "ArrowLeft") { activePhotoIdx -= 1; renderModalPhoto(); }
+    if (e.key === "ArrowRight") { activePhotoIdx += 1; renderModalPhoto(); }
   });
 </script>
