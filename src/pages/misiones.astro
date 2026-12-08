@@ -14,9 +14,7 @@ const fotosPorAnio = Object.fromEntries(
 <Layout title="Nuestras Misiones | Misioneros Luz de Cristo">
   <!-- Banner unido al color del Header -->
   <section class="page-hero">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <span class="eyebrow">Obra Misionera · Desde 2012</span>
       <h1>Nuestras Misiones</h1>
       <p>
         {IDENTIDAD.mensajeCorazon} Conoce los lugares que hemos visitado y los frentes
@@ -29,8 +27,7 @@ const fotosPorAnio = Object.fromEntries(
   <section class="timeline-band section">
     <div class="container">
       <div class="section-header reveal">
-        <span class="eyebrow">Huellas en el Perú</span>
-        <h2>Lugares Donde Llevamos la Luz</h2>
+        <h2>Lugares donde llevamos la luz</h2>
         <p>
           Cada año nos organizamos como misioneros laicos para llegar a comunidades
           de la sierra y selva con campañas solidarias y acompañamiento fraterno.
@@ -50,7 +47,7 @@ const fotosPorAnio = Object.fromEntries(
               <h3>{item.lugar}</h3>
               <span class="region-label">{item.region}</span>
               <p>{item.nota}</p>
-              <a href="/contacto" class="route-link">Quiero ayudar en esta misión →</a>
+              <a href="/contacto" class="route-link">Quiero ayudar en esta misión</a>
             </article>
           );
           return (
@@ -58,7 +55,7 @@ const fotosPorAnio = Object.fromEntries(
               <div class="route-head">
                 <span class="year-badge">{item.anio}</span>
                 <span class="media-tag">
-                  {esVideo ? "Video en galería" : `${cantFotos} fotos`}
+                  {esVideo ? "Videos" : cantFotos ? `${cantFotos} fotos` : "Sin fotos aún"}
                 </span>
               </div>
 
@@ -70,7 +67,7 @@ const fotosPorAnio = Object.fromEntries(
                 href={esVideo ? "/galeria#videos" : `/galeria?anio=${item.anio}`}
                 class="route-link"
               >
-                {esVideo ? "Ver sección de videos →" : "Ver recuerdos de esta misión →"}
+                {esVideo ? "Ver sección de videos" : "Ver recuerdos de esta misión"}
               </a>
             </article>
           );
@@ -83,8 +80,7 @@ const fotosPorAnio = Object.fromEntries(
   <section class="frentes-section section">
     <div class="container">
       <div class="section-header reveal">
-        <span class="eyebrow">Pilares de Servicio</span>
-        <h2>Cómo Servimos en Cada Salida</h2>
+        <h2>Cómo servimos</h2>
         <p>
           Filtra por área para conocer cómo organizamos cada campaña navideña,
           evangelización y convocatoria de voluntarios.
@@ -139,18 +135,17 @@ const fotosPorAnio = Object.fromEntries(
 
   <!-- Llamado a sumarse -->
   <section class="join-cta">
-    <div class="container join-box reveal">
+    <div class="container join-box glass-ios reveal">
       <div>
-        <span class="eyebrow">Sé Parte de la Familia</span>
-        <h2>¿Quieres Acompañarnos en la Próxima Misión?</h2>
+        <h2>¿Nos acompañas en la próxima misión?</h2>
         <p>
           Puedes sumarte como voluntario, apoyar con regalos para niños o compartir
           nuestra obra para llegar a más comunidades del Perú.
         </p>
       </div>
       <div class="join-actions">
-        <a href="/contacto" class="btn btn-gold">Súmate Ahora</a>
-        <a href="/galeria" class="btn btn-glass">Explorar Galería</a>
+        <a href="/contacto" class="btn btn-gold">Súmate</a>
+        <a href="/galeria" class="btn btn-glass">Ver galería</a>
       </div>
     </div>
   </section>
@@ -160,11 +155,10 @@ const fotosPorAnio = Object.fromEntries(
   .page-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(180deg, #1b050a 0%, #2c0812 100%);
+    background: #1b050a;
     color: #fff;
     padding: 4.5rem 0 4rem;
     text-align: center;
-    border-bottom: 2px solid rgba(198, 151, 73, 0.45);
   }
 
   .hero-glow {
@@ -209,8 +203,6 @@ const fotosPorAnio = Object.fromEntries(
 
   .route-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--gold);
     border-radius: 18px;
     padding: 1.5rem;
     box-shadow: var(--shadow);
@@ -220,7 +212,7 @@ const fotosPorAnio = Object.fromEntries(
   }
 
   .route-card:hover {
-    transform: translateY(-4px);
+    
     box-shadow: 0 18px 34px rgba(45, 18, 22, 0.12);
   }
 
@@ -295,7 +287,6 @@ const fotosPorAnio = Object.fromEntries(
   .filter-pill {
     padding: 0.55rem 1.25rem;
     border-radius: 999px;
-    border: 1px solid var(--border);
     background: var(--surface);
     color: var(--burgundy-dark);
     font-weight: 600;
@@ -307,7 +298,7 @@ const fotosPorAnio = Object.fromEntries(
   .filter-pill:hover,
   .filter-pill.active {
     background: var(--burgundy);
-    border-color: var(--burgundy);
+    
     color: #fff;
   }
 
@@ -319,7 +310,6 @@ const fotosPorAnio = Object.fromEntries(
 
   .m-card {
     background: var(--surface);
-    border: 1px solid var(--border);
     border-radius: 18px;
     overflow: hidden;
     box-shadow: var(--shadow);
@@ -329,7 +319,7 @@ const fotosPorAnio = Object.fromEntries(
   }
 
   .m-card:hover {
-    transform: translateY(-5px);
+    
     box-shadow: 0 20px 38px rgba(45, 18, 22, 0.14);
   }
 
@@ -348,7 +338,7 @@ const fotosPorAnio = Object.fromEntries(
   }
 
   .m-card:hover .m-media img {
-    transform: scale(1.06);
+    
   }
 
   .m-badge {
@@ -358,7 +348,6 @@ const fotosPorAnio = Object.fromEntries(
     background: rgba(27, 5, 10, 0.86);
     backdrop-filter: blur(8px);
     color: var(--gold-light);
-    border: 1px solid rgba(198, 151, 73, 0.7);
     padding: 0.26rem 0.75rem;
     border-radius: 999px;
     font-size: 0.72rem;
@@ -397,7 +386,6 @@ const fotosPorAnio = Object.fromEntries(
 
   .m-details {
     margin-top: auto;
-    border-top: 1px solid var(--border);
     padding-top: 0.85rem;
   }
 
@@ -425,7 +413,6 @@ const fotosPorAnio = Object.fromEntries(
     color: var(--text);
     background: var(--bg);
     padding: 0.85rem;
-    border-left: 3px solid var(--gold);
     border-radius: 8px;
   }
 
@@ -433,7 +420,6 @@ const fotosPorAnio = Object.fromEntries(
   .join-cta {
     background: linear-gradient(145deg, #2b0710 0%, #160408 100%);
     padding: 3.6rem 0;
-    border-top: 2px solid rgba(198, 151, 73, 0.45);
   }
 
   .join-box {
@@ -447,7 +433,6 @@ const fotosPorAnio = Object.fromEntries(
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #fff;
   }
 
@@ -470,7 +455,6 @@ const fotosPorAnio = Object.fromEntries(
   }
 
   .btn-glass {
-    border: 1.5px solid rgba(231, 207, 160, 0.65);
     color: #fff;
     background: rgba(255, 255, 255, 0.08);
   }
