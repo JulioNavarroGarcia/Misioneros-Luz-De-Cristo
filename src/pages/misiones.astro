@@ -4,15 +4,7 @@ import { IDENTIDAD, LUGARES_MISION, MISIONES, POSTS_MISIONES } from "../data/mis
 
 const categorias = ["Todas", ...new Set(MISIONES.map((m) => m.categoria))];
 
-const rutaCompleta = [
-  ...LUGARES_MISION,
-  {
-    anio: "2025",
-    lugar: "Campaña Solidaria 2025",
-    region: "Perú",
-    nota: "Más niños, familias y voluntarios unidos en la luz de Cristo",
-  },
-];
+const rutaCompleta = LUGARES_MISION;
 
 const fotosPorAnio = Object.fromEntries(
   POSTS_MISIONES.map((p) => [p.anio, p.totalFotos])
@@ -49,6 +41,18 @@ const fotosPorAnio = Object.fromEntries(
         {rutaCompleta.map((item) => {
           const cantFotos = fotosPorAnio[item.anio] || 0;
           const esVideo = item.anio === "2024";
+          if (item.proxima) return (
+            <article class="route-card reveal">
+              <div class="route-head">
+                <span class="year-badge">{item.anio}</span>
+                <span class="media-tag">Próxima misión</span>
+              </div>
+              <h3>{item.lugar}</h3>
+              <span class="region-label">{item.region}</span>
+              <p>{item.nota}</p>
+              <a href="/contacto" class="route-link">Quiero ayudar en esta misión →</a>
+            </article>
+          );
           return (
             <article class="route-card reveal">
               <div class="route-head">
@@ -107,7 +111,7 @@ const fotosPorAnio = Object.fromEntries(
                 src={mision.imagen}
                 alt={mision.titulo}
                 loading="lazy"
-                referrerpolicy="no-referrer"
+               
               />
               <span class="m-badge">{mision.categoria}</span>
             </div>

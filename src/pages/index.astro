@@ -47,7 +47,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
             <div class="hero-strip">
               {heroTira1.map((item) => (
                 <div class:list={["hero-tile", item.orient === "v" ? "tile-v" : "tile-h"]}>
-                  <img src={item.src} alt="" loading="eager" referrerpolicy="no-referrer" />
+                  <img src={item.src} alt="" loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -61,7 +61,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
             <div class="hero-strip">
               {heroTira2.map((item) => (
                 <div class:list={["hero-tile", item.orient === "v" ? "tile-v" : "tile-h"]}>
-                  <img src={item.src} alt="" loading="eager" referrerpolicy="no-referrer" />
+                  <img src={item.src} alt="" loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -90,7 +90,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
   <section class="stats-bar">
     <div class="container stats-grid">
       <div class="stat">
-        <strong class="counter" data-target="2012" data-start="1995">1995</strong>
+        <strong>2012</strong>
         <span>Año en que Iniciamos</span>
       </div>
       <div class="stat">
@@ -151,6 +151,12 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
         <p>{IDENTIDAD.mensajeCorazon}</p>
         <cite>— {IDENTIDAD.nombre} · Desde 2012</cite>
       </blockquote>
+
+      <div class="founder reveal">
+        <span class="panel-tag">Nuestro Fundador</span>
+        <h3>{IDENTIDAD.fundador}</h3>
+        <p>Fundó {IDENTIDAD.nombre} el {IDENTIDAD.fundacion} en {IDENTIDAD.lugarFundacion}.</p>
+      </div>
 
       <div class="values-wrap reveal">
         <h3 class="values-title">Nuestros Valores</h3>
@@ -215,7 +221,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                       <div class="fb-left">
                         {izq.map((foto, idx) => (
                           <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}>
-                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" />
                           </button>
                         ))}
                       </div>
@@ -224,7 +230,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                           const isLast = idx === der.length - 1 && extra > 0;
                           return (
                             <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir álbum de ${post.titulo}`}>
-                              <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                              <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" />
                               {isLast && <span class="fb-more">+{extra}</span>}
                             </button>
                           );
@@ -270,7 +276,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                       <div class="fb-left">
                         {izq.map((foto, idx) => (
                           <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir foto ${idx + 1} de ${post.titulo}`}>
-                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                            <img src={foto} alt={`${post.titulo} vertical ${idx + 1}`} loading="lazy" />
                           </button>
                         ))}
                       </div>
@@ -279,7 +285,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
                           const isLast = idx === der.length - 1 && extra > 0;
                           return (
                             <button type="button" class="fb-photo-btn" data-open-post={post.id} data-photo-idx={Math.max(0, todas.indexOf(foto))} aria-label={`Abrir álbum de ${post.titulo}`}>
-                              <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" referrerpolicy="no-referrer" />
+                              <img src={foto} alt={`${post.titulo} horizontal ${idx + 1}`} loading="lazy" />
                               {isLast && <span class="fb-more">+{extra}</span>}
                             </button>
                           );
@@ -391,7 +397,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
     <div class="modal-shell">
       <div class="modal-stage" id="modalStage">
         <button type="button" class="stage-nav prev" id="modalPrev" aria-label="Anterior">&#10094;</button>
-        <img id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
+        <img id="modalImg" src="" alt="" />
         <button type="button" class="stage-nav next" id="modalNext" aria-label="Siguiente">&#10095;</button>
         <span class="photo-counter" id="modalCounter">1 / 1</span>
       </div>
@@ -456,6 +462,9 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
   .glass-panel p:last-child { margin-bottom: 0; }
   .heart-banner { position: relative; text-align: center; padding: 1.8rem 2rem; border-radius: 20px; background: rgba(198, 151, 73, 0.12); border: 1px solid rgba(231, 207, 160, 0.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); margin-bottom: 2.2rem; }
   .quote-mark { font-family: Georgia, serif; font-size: 2.6rem; line-height: 0.6; color: var(--gold); display: block; margin-bottom: 0.5rem; }
+  .founder { text-align: center; margin: 0 auto 2.2rem; max-width: 640px; }
+  .founder h3 { color: #fff; margin: 0.5rem 0 0.35rem; }
+  .founder p { color: #d7c9b8; }
   .heart-banner p { font-family: "Cinzel", Georgia, serif; font-size: clamp(1rem, 1.9vw, 1.28rem); color: #fff; max-width: 780px; margin: 0 auto 0.6rem; }
   .heart-banner cite { font-style: normal; font-size: 0.82rem; color: var(--gold-light); letter-spacing: 0.08em; text-transform: uppercase; }
   .values-title { text-align: center; color: var(--gold-light); font-size: 1.15rem; margin-bottom: 1.1rem; }
@@ -690,7 +699,7 @@ const redesMitad = [...REDES_IOS, ...REDES_IOS];
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "orbit-photo";
-      btn.innerHTML = `<img src="${src}" alt="Foto de misión" referrerpolicy="no-referrer" />`;
+      btn.innerHTML = `<img src="${src}" alt="Foto de misión" />`;
       btn.addEventListener("click", () => { closeSpotlight(); openPost(postId, realIdx); });
       container.appendChild(btn);
     });

@@ -1,4 +1,5 @@
-const driveImg = (id, width = 1200) => `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+// Fotos guardadas localmente en public/img (antes se cargaban desde Google Drive)
+const driveImg = (id, _width) => `/img/${id}.webp`;
 const driveVideo = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
 // Logo local en public/logo.png y correo oficial
@@ -68,6 +69,9 @@ export const REDES_IOS = [
 export const IDENTIDAD = {
   nombre: "Misioneros Luz de Cristo",
   anioInicio: 2012,
+  fundador: "Johan Julio Montenegro Valencia",
+  fundacion: "15 de diciembre de 2012",
+  lugarFundacion: "Villa El Salvador, Lima",
   lema: "“Llevamos la luz de Cristo donde más se necesita, sembrando amor y regalando sonrisas.”",
   mensajeCorazon:
     "No llevamos solamente regalos, llevamos amor, esperanza y la luz de Cristo a cada niño y familia que visitamos.",
@@ -97,6 +101,12 @@ export const LUGARES_MISION = [
     nota: "Inicio de nuestra obra misionera",
   },
   {
+    anio: "2013",
+    lugar: "Bambamarca",
+    region: "Cajamarca",
+    nota: "Segundo año llevando la luz de Cristo a la sierra",
+  },
+  {
     anio: "2023",
     lugar: "Huarochirí",
     region: "Lima",
@@ -107,6 +117,26 @@ export const LUGARES_MISION = [
     lugar: "Comunidad Nativa Pampa Julián",
     region: "Pichanaki · Junín",
     nota: "Misión en la selva central (videos en galería)",
+  },
+  {
+    anio: "2025",
+    lugar: "San Pedro del Zapote",
+    region: "Yurimaguas · Loreto",
+    nota: "Campaña navideña en la Amazonía peruana",
+  },
+  {
+    anio: "2026",
+    lugar: "Centro Poblado Lances",
+    region: "Distrito Niepos · San Miguel · Cajamarca",
+    nota: "Misión navideña de diciembre",
+    proxima: true,
+  },
+  {
+    anio: "2026",
+    lugar: "Piura",
+    region: "Piura",
+    nota: "Segunda misión del año",
+    proxima: true,
   },
 ];
 
@@ -173,9 +203,9 @@ export const POSTS_MISIONES = [
   {
     id: "mision-2025",
     autor: "Misioneros Luz de Cristo",
-    fechaPublicacion: "Campaña Solidaria · Perú",
+    fechaPublicacion: "San Pedro del Zapote · Yurimaguas · Loreto",
     anio: "2025",
-    titulo: "Misión 2025 — Luz de Cristo en Acción",
+    titulo: "Misión 2025 — San Pedro del Zapote",
     descripcion:
       "Crónica fotográfica completa de la campaña navideña 2025: regalos, abrazos y momentos de fe junto a niños y adultos mayores.",
     reacciones: 92,
