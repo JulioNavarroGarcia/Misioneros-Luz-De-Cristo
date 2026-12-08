@@ -5,6 +5,7 @@ const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: "/", label: "Inicio" },
+  { href: "/historia", label: "Historia" },
   { href: "/misiones", label: "Misiones" },
   { href: "/galeria", label: "Galería" },
 ];
@@ -100,7 +101,7 @@ const mobileLinks = [
               class="drawer-social-btn"
               style={`--accent: ${red.acento}`}
             >
-              {red.nombre} ↗
+              {red.nombre}
             </a>
           ))}
         </div>
@@ -116,16 +117,14 @@ const mobileLinks = [
     top: 0;
     z-index: 300;
     background: #1b050a;
-    border-bottom: 1px solid rgba(231, 207, 160, 0.14);
     transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .site-header.scrolled {
-    background: rgba(21, 4, 8, 0.94);
+    background: rgba(21, 4, 8, 0.74);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-bottom-color: rgba(198, 151, 73, 0.35);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
   }
 
   .nav-bar {
@@ -158,7 +157,7 @@ const mobileLinks = [
   }
 
   .brand:hover .logo-ring {
-    transform: scale(1.04);
+    
   }
 
   .logo-ring img {
@@ -256,7 +255,6 @@ const mobileLinks = [
     padding: 0.52rem 1.2rem;
     border-radius: 10px;
     background: linear-gradient(135deg, rgba(198, 151, 73, 0.2), rgba(198, 151, 73, 0.08));
-    border: 1px solid rgba(231, 207, 160, 0.45);
     color: var(--gold-light);
     font-size: 0.86rem;
     font-weight: 600;
@@ -273,9 +271,9 @@ const mobileLinks = [
   .cta-link:hover,
   .cta-link.active {
     background: var(--gold);
-    border-color: var(--gold);
+    
     color: #1f1406;
-    transform: translateY(-1px);
+    
   }
 
   .cta-link:hover svg {
@@ -288,7 +286,6 @@ const mobileLinks = [
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    border: 1px solid rgba(231, 207, 160, 0.28);
     background: rgba(255, 255, 255, 0.06);
     cursor: pointer;
     flex-direction: column;
@@ -321,14 +318,12 @@ const mobileLinks = [
     max-height: 0;
     opacity: 0;
     background: #160409;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
     transition: max-height 0.35s ease, opacity 0.25s ease;
   }
 
   .mobile-drawer.open {
     max-height: 460px;
     opacity: 1;
-    border-bottom: 1px solid rgba(198, 151, 73, 0.4);
   }
 
   .drawer-inner {
@@ -354,12 +349,11 @@ const mobileLinks = [
     font-size: 0.98rem;
     font-weight: 500;
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .mobile-link.active {
     background: rgba(198, 151, 73, 0.18);
-    border-color: var(--gold);
+    
     color: var(--gold-light);
     font-weight: 700;
   }
@@ -372,7 +366,6 @@ const mobileLinks = [
 
   .drawer-footer {
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .drawer-label {
@@ -395,7 +388,6 @@ const mobileLinks = [
     padding: 0.7rem 0.9rem;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.2));
     color: #fff;
     font-size: 0.88rem;
     font-weight: 600;

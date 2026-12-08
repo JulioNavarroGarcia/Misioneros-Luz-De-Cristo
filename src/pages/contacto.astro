@@ -20,10 +20,8 @@ const formasDeAyudar = [
 
 <Layout title="Súmate | Misioneros Luz de Cristo">
   <section class="page-hero">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <span class="eyebrow">Súmate a la Familia Misionera</span>
-      <h1>Lleva la Luz de Cristo Con Nosotros</h1>
+      <h1>Súmate a la misión</h1>
       <p>
         {IDENTIDAD.lema} Escríbenos por nuestros canales oficiales o déjanos tus
         datos para participar en las próximas campañas solidarias.
@@ -36,7 +34,6 @@ const formasDeAyudar = [
     <div class="container ways-grid">
       {formasDeAyudar.map((way, idx) => (
         <article class="way-card reveal">
-          <span class="way-num">0{idx + 1}</span>
           <h3>{way.titulo}</h3>
           <p>{way.texto}</p>
         </article>
@@ -48,8 +45,7 @@ const formasDeAyudar = [
   <section class="section contact-main">
     <div class="container contact-grid">
       <div class="channels-panel reveal">
-        <span class="eyebrow">Canales Oficiales</span>
-        <h2>Escríbenos Directamente</h2>
+        <h2>Escríbenos</h2>
         <p class="panel-intro">
           Nuestros canales activos están abiertos para coordinar donaciones,
           voluntariado o invitaciones a nuevas comunidades.
@@ -59,7 +55,7 @@ const formasDeAyudar = [
           <!-- Correo Oficial dentro del panel oscuro -->
           <a
             href={`mailto:${EMAIL_CONTACTO}`}
-            class="ch-card"
+            class="ch-card glass-ios"
             style="--brand: #c69749"
           >
             <div class="ch-icon" aria-hidden="true">
@@ -75,13 +71,13 @@ const formasDeAyudar = [
               <p>Consultas, donaciones y coordinación de misiones</p>
             </div>
 
-            <span class="ch-arrow" aria-hidden="true">↗</span>
+            <span class="ch-arrow" aria-hidden="true"></span>
           </a>
 
           <!-- Redes Oficiales -->
           {REDES_IOS.map((red) =>
             red.bloqueada ? (
-              <div class="ch-card is-locked" aria-disabled="true">
+              <div class="ch-card glass-ios is-locked" aria-disabled="true">
                 <div class="ch-icon locked" aria-hidden="true">
                   {red.id === "instagram" && (
                     <svg viewBox="0 0 24 24" fill="currentColor">
@@ -114,7 +110,7 @@ const formasDeAyudar = [
                 href={red.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ch-card"
+                class="ch-card glass-ios"
                 style={`--brand: ${red.color}`}
               >
                 <div class="ch-icon" aria-hidden="true">
@@ -136,7 +132,7 @@ const formasDeAyudar = [
                   <p>{red.detalle}</p>
                 </div>
 
-                <span class="ch-arrow" aria-hidden="true">↗</span>
+                <span class="ch-arrow" aria-hidden="true"></span>
               </a>
             )
           )}
@@ -145,28 +141,28 @@ const formasDeAyudar = [
 
       <!-- Formulario Súmate -->
       <div class="form-panel reveal">
-        <span class="eyebrow">Registro Misionero</span>
-        <h2>Quiero Sumarme</h2>
+        <h2>Quiero sumarme</h2>
         <p class="form-intro">
           Completa tus datos y coordinaremos tu participación en la próxima jornada solidaria.
         </p>
 
-        <form id="joinForm" class="join-form" data-email={EMAIL_CONTACTO}>
+        <form id="joinForm" class="join-form" data-email={EMAIL_CONTACTO} action="/api/contacto" method="post">
+          <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
           <div class="field-row">
             <label>
               Nombre completo
-              <input type="text" name="nombre" required placeholder="Ej. Lucía Paredes" />
+              <input type="text" name="nombre" required maxlength="100" placeholder="Ej. Lucía Paredes" />
             </label>
 
             <label>
               Ciudad o región
-              <input type="text" name="ciudad" required placeholder="Ej. Lima / Ayacucho" />
+              <input type="text" name="ciudad" required maxlength="100" placeholder="Ej. Lima / Ayacucho" />
             </label>
           </div>
 
           <label>
             Celular o correo de contacto
-            <input type="text" name="contacto" required placeholder="Ej. +51 999 000 111 o correo@ejemplo.com" />
+            <input type="text" name="contacto" required maxlength="150" placeholder="Ej. +51 999 000 111 o correo@ejemplo.com" />
           </label>
 
           <label>
@@ -185,16 +181,17 @@ const formasDeAyudar = [
               name="mensaje"
               rows="4"
               required
+              maxlength="3000"
               placeholder="Ej. Me gustaría participar en la campaña navideña de este año..."
             ></textarea>
           </label>
 
-          <button type="submit" class="btn btn-primary submit-btn">Enviar Solicitud</button>
+          <button type="submit" class="btn btn-primary submit-btn">Enviar solicitud</button>
 
           <div id="formSuccess" class="success-box" aria-live="polite">
             <p id="successText"></p>
-            <a id="mailtoFallback" href="#" class="mailto-btn">
-              Abrir en mi correo para enviar →
+            <a id="mailtoFallback" href="#" class="mailto-btn" hidden>
+              Enviar desde mi correo
             </a>
           </div>
         </form>
@@ -207,11 +204,10 @@ const formasDeAyudar = [
   .page-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(180deg, #1b050a 0%, #2c0812 100%);
+    background: #1b050a;
     color: #fff;
     padding: 4.5rem 0 4rem;
     text-align: center;
-    border-bottom: 2px solid rgba(198, 151, 73, 0.45);
   }
 
   .hero-glow {
@@ -245,7 +241,6 @@ const formasDeAyudar = [
 
   .ways-band {
     background: var(--surface-alt);
-    border-bottom: 1px solid var(--border);
     padding: 2.6rem 0;
   }
 
@@ -257,8 +252,6 @@ const formasDeAyudar = [
 
   .way-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--gold);
     border-radius: 16px;
     padding: 1.45rem;
     box-shadow: var(--shadow);
@@ -296,7 +289,6 @@ const formasDeAyudar = [
     color: #fff;
     padding: 2rem;
     border-radius: 22px;
-    border: 1px solid rgba(198, 151, 73, 0.35);
     box-shadow: 0 20px 44px rgba(32, 8, 14, 0.18);
   }
 
@@ -325,20 +317,19 @@ const formasDeAyudar = [
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #fff;
     transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   }
 
   .ch-card:not(.is-locked):hover {
     transform: translateX(4px);
-    border-color: var(--brand);
+    
     background: rgba(255, 255, 255, 0.12);
   }
 
   .ch-card.is-locked {
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.1);
+    
     opacity: 0.68;
     cursor: not-allowed;
   }
@@ -348,7 +339,6 @@ const formasDeAyudar = [
     height: 48px;
     border-radius: 14px;
     background: color-mix(in srgb, var(--brand) 25%, rgba(255, 255, 255, 0.08));
-    border: 1px solid color-mix(in srgb, var(--brand) 65%, rgba(255, 255, 255, 0.25));
     color: #fff;
     display: grid;
     place-items: center;
@@ -362,7 +352,7 @@ const formasDeAyudar = [
 
   .ch-icon.locked {
     background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.18);
+    
     color: rgba(255, 255, 255, 0.55);
   }
 
@@ -407,7 +397,6 @@ const formasDeAyudar = [
     padding: 0.15rem 0.5rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
     font-size: 0.66rem;
     font-weight: 600;
     color: var(--gold-light);
@@ -429,7 +418,6 @@ const formasDeAyudar = [
     background: var(--surface);
     padding: 2rem;
     border-radius: 22px;
-    border: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
 
@@ -468,20 +456,19 @@ const formasDeAyudar = [
     width: 100%;
     padding: 0.78rem 0.95rem;
     border-radius: 12px;
-    border: 1px solid var(--border);
     font-family: inherit;
     font-size: 0.94rem;
-    background: var(--bg);
+    background: rgba(36, 6, 12, 0.05);
     color: var(--text);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
   }
 
   .join-form input:focus,
   .join-form select:focus,
   .join-form textarea:focus {
     outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(198, 151, 73, 0.2);
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--gold);
   }
 
   .submit-btn {
@@ -494,7 +481,6 @@ const formasDeAyudar = [
     padding: 1.1rem 1.2rem;
     border-radius: 14px;
     background: rgba(31, 122, 68, 0.09);
-    border: 1px solid rgba(31, 122, 68, 0.32);
     color: #175c33;
     font-size: 0.9rem;
     gap: 0.65rem;
@@ -509,6 +495,7 @@ const formasDeAyudar = [
     margin: 0;
   }
 
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .mailto-btn {
     justify-self: start;
     font-size: 0.84rem;
@@ -539,31 +526,43 @@ const formasDeAyudar = [
   const successText = document.getElementById("successText");
   const mailtoFallback = document.getElementById("mailtoFallback");
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!(form instanceof HTMLFormElement)) return;
-
-    const email = form.getAttribute("data-email") || "misionerosluzdecristo@gmail.com";
+    const boton = form.querySelector("button[type=submit]");
     const data = new FormData(form);
-    const nombre = String(data.get("nombre") || "").trim();
-    const ciudad = String(data.get("ciudad") || "").trim();
-    const contacto = String(data.get("contacto") || "").trim();
-    const participacion = String(data.get("participacion") || "").trim();
-    const mensaje = String(data.get("mensaje") || "").trim();
+    const campo = (k) => String(data.get(k) || "").trim();
+    const nombre = campo("nombre");
 
-    const asunto = encodeURIComponent(`[Súmate] ${participacion} — ${nombre}`);
-    const cuerpo = encodeURIComponent(
-      `Hola Misioneros Luz de Cristo,\n\nNombre: ${nombre}\nCiudad: ${ciudad}\nContacto: ${contacto}\nInterés: ${participacion}\n\nMensaje:\n${mensaje}`
-    );
+    if (boton instanceof HTMLButtonElement) { boton.disabled = true; boton.textContent = "Enviando..."; }
 
-    if (successText) {
-      successText.textContent = `¡Gracias, ${nombre}! Preparamos tu solicitud de "${participacion}". Puedes enviarla directo a nuestro correo con un clic o escribirnos por Facebook.`;
+    let enviado = false;
+    try {
+      const r = await fetch(form.action, { method: "POST", body: data });
+      enviado = r.ok && (await r.json()).ok;
+    } catch {}
+
+    if (boton instanceof HTMLButtonElement) { boton.disabled = false; boton.textContent = "Enviar solicitud"; }
+
+    if (enviado) {
+      if (successText) successText.textContent = `Gracias, ${nombre}. Recibimos tu mensaje y te responderemos pronto.`;
+      mailtoFallback?.setAttribute("hidden", "");
+      form.reset();
+    } else {
+      const email = form.dataset.email;
+      const asunto = encodeURIComponent(`[Web] ${campo("participacion")} — ${nombre}`);
+      const cuerpo = encodeURIComponent(`Nombre: ${nombre}
+Ciudad: ${campo("ciudad")}
+Contacto: ${campo("contacto")}
+Interés: ${campo("participacion")}
+
+${campo("mensaje")}`);
+      if (successText) successText.textContent = "No pudimos enviar tu mensaje. Puedes enviarlo desde tu correo con el botón de abajo.";
+      if (mailtoFallback instanceof HTMLAnchorElement) {
+        mailtoFallback.href = `mailto:${email}?subject=${asunto}&body=${cuerpo}`;
+        mailtoFallback.removeAttribute("hidden");
+      }
     }
-    if (mailtoFallback instanceof HTMLAnchorElement) {
-      mailtoFallback.href = `mailto:${email}?subject=${asunto}&body=${cuerpo}`;
-    }
-
     successBox?.classList.add("visible");
-    form.reset();
   });
 </script>

@@ -1,5 +1,5 @@
 <div class="cross-cursor-layer" id="crossCursorLayer" aria-hidden="true">
-  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-ring" id="cursorRing" hidden></div>
   <div class="cursor-cross" id="cursorCross">
     <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Contorno oscuro sutil para mantener contraste sobre fondos claros y oscuros -->
@@ -80,7 +80,8 @@
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .cursor-ring {
+  .cursor-ring { display: none !important; }
+  .cursor-ring-unused {
     width: 34px;
     height: 34px;
     margin-left: -17px;

@@ -4,7 +4,7 @@ const driveVideo = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
 // Logo local en public/logo.png y correo oficial
 export const LOGO_URL = "/logo.png";
-export const EMAIL_CONTACTO = "misionerosluzdecristo@gmail.com";
+export const EMAIL_CONTACTO = "misionerosluzdecristo2012@gmail.com";
 
 export const REDES_SOCIALES = [
   {

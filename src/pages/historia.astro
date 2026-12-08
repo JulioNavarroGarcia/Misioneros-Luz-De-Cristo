@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { IDENTIDAD, LUGARES_MISION, HERO_COLLAGE } from "../data/misiones.js";
+
+const fondo = HERO_COLLAGE.horizontales[0];
+---
+
+<Layout
+  title="Nuestra historia | Misioneros Luz de Cristo"
+  description={`${IDENTIDAD.nombre} fue fundada el ${IDENTIDAD.fundacion} en ${IDENTIDAD.lugarFundacion} por ${IDENTIDAD.fundador}. Conoce nuestra historia y las misiones realizadas en el Perú.`}
+>
+  <section class="h-hero">
+    <img src={fondo} alt="" class="h-bg" />
+    <div class="container h-inner">
+      <h1>Nuestra historia</h1>
+      <div class="founder-card glass-ios">
+        <p class="f-label">Fundador</p>
+        <h2>{IDENTIDAD.fundador}</h2>
+        <p>
+          Fundó {IDENTIDAD.nombre} el {IDENTIDAD.fundacion} en {IDENTIDAD.lugarFundacion}, con un grupo de
+          laicos católicos decididos a llevar regalos, fe y compañía a los niños de las comunidades más
+          alejadas del Perú.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container timeline">
+      <h2>Misión por misión</h2>
+      <ol>
+        {LUGARES_MISION.map((m) => (
+          <li>
+            <span class="t-year">{m.anio}</span>
+            <div>
+              <h3>{m.lugar}</h3>
+              <p>{m.region}{m.proxima ? " · próxima misión" : ""}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a href="/contacto" class="btn btn-primary">Quiero sumarme</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .h-hero { position: relative; overflow: hidden; background: #1b050a; padding: 5rem 0; }
+  .h-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+  .h-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27, 5, 10, 0.4), rgba(27, 5, 10, 0.85)); }
+  .h-inner { position: relative; z-index: 1; display: grid; gap: 2rem; justify-items: center; text-align: center; }
+  .h-inner h1 { color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+  .founder-card { max-width: 620px; padding: 2rem 2.2rem; border-radius: 22px; }
+  .f-label { color: var(--gold-light); font-size: 0.85rem; }
+  .founder-card h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0.4rem 0 0.8rem; }
+  .founder-card p:last-child { color: #efe4d6; }
+  .timeline { max-width: 720px; }
+  .timeline h2 { margin-bottom: 2rem; }
+  .timeline ol { list-style: none; display: grid; gap: 1.4rem; margin-bottom: 2.5rem; }
+  .timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
+  .t-year { font-family: "Cinzel", serif; font-weight: 700; color: var(--gold); font-size: 1.2rem; }
+  .timeline h3 { font-size: 1.1rem; }
+  .timeline li p { color: var(--muted); font-size: 0.92rem; }
+</style>
