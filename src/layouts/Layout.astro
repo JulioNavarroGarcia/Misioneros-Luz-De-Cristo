@@ -3,12 +3,30 @@ import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import CrossCursor from "../components/CrossCursor.astro";
-import { LOGO_URL, IDENTIDAD } from "../data/misiones.js";
+import { LOGO_URL, IDENTIDAD, EMAIL_CONTACTO, REDES_SOCIALES } from "../data/misiones.js";
 
 const {
   title = `${IDENTIDAD.nombre} | Desde 2012`,
   description = "Misioneros laicos católicos llevando amor, esperanza, campañas navideñas solidarias y la luz de Cristo cada año desde el 2012 en el Perú.",
+  image = "/og-banner.jpg",
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: IDENTIDAD.nombre,
+  url: Astro.site?.href,
+  logo: new URL(LOGO_URL, Astro.site).href,
+  image: ogImage.href,
+  description,
+  foundingDate: "2012-12-15",
+  founder: { "@type": "Person", name: IDENTIDAD.fundador },
+  foundingLocation: { "@type": "Place", name: "Villa El Salvador, Lima, Perú" },
+  email: EMAIL_CONTACTO,
+  areaServed: { "@type": "Country", name: "Perú" },
+  sameAs: REDES_SOCIALES.map((r) => r.url),
+};
 ---
 
 <!doctype html>
@@ -19,6 +37,28 @@ const {
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href={LOGO_URL} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="César Navarro · bysofto.com" />
+    <meta name="geo.region" content="PE" />
+    <meta name="geo.placename" content="Perú" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={IDENTIDAD.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${IDENTIDAD.nombre}: campañas navideñas solidarias en el Perú`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

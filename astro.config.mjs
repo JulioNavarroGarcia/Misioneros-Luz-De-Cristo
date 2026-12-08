@@ -1,5 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
-export default defineConfig({});
+// Cambiar por el dominio real cuando la página esté publicada
+const SITE = 'https://misionerosluzdecristo.com';
+
+export default defineConfig({
+  site: SITE,
+  integrations: [sitemap()],
+});
