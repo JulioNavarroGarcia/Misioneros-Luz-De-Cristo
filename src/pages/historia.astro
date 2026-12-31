@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PortadaMuro from "../components/PortadaMuro.astro";
+import { IDENTIDAD, LUGARES_MISION, FUNDADOR, COFUNDADORES } from "../data/misiones.js";
+
+const nombres = COFUNDADORES.map((c) => c.nombre);
+---
+
+<Layout
+  title="Nuestra historia | Misioneros Luz de Cristo"
+  description={`${IDENTIDAD.nombre} fue fundada el ${IDENTIDAD.fundacion} por ${IDENTIDAD.fundador}, junto a ${nombres.join(", ")}. Conoce nuestra historia y la biografía de nuestro fundador.`}
+>
+  <PortadaMuro
+    titulo="Nuestra"
+    acento="historia"
+    bajada={`${IDENTIDAD.fundacion}. Fundada por ${IDENTIDAD.fundador} junto a ${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}.`}
+  />
+
+  <section class="section origen">
+    <div class="container origen-grid">
+      <div class="origen-texto reveal">
+        <h2>Historia de la comunidad {IDENTIDAD.nombre}</h2>
+        <p>
+          La comunidad {IDENTIDAD.nombre} fue fundada un 15 de diciembre por nuestro hermano
+          <strong>{IDENTIDAD.fundador}</strong>, junto a sus cofundadores {nombres.slice(0, -1).join(", ")} y
+          {nombres.at(-1)}, quienes dieron los primeros pasos de esta hermosa misión de fe.
+        </p>
+        <p>
+          Con el pasar del tiempo, la comunidad ha vivido diferentes etapas. En la actualidad, nuestro fundador continúa
+          llevando adelante esta misión, acompañado de nuevos integrantes que se han unido con entusiasmo, compromiso y
+          amor a Cristo, manteniendo vivo el espíritu evangelizador que dio origen a nuestra comunidad.
+        </p>
+      </div>
+
+      <ul class="fundadores reveal" aria-label="Fundadores de la comunidad">
+        <li class="fundador-principal">
+          <strong>{IDENTIDAD.fundador}</strong>
+          <small>Fundador</small>
+        </li>
+        {COFUNDADORES.map((c) => (
+          <li>
+            <strong>{c.nombre}</strong>
+            <small>{c.rol}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bio">
+    <div class="container bio-grid">
+      <aside class="ficha reveal">
+        {FUNDADOR.foto && (
+          <div class="ficha-retrato">
+            <img src={FUNDADOR.foto} alt={`Retrato de ${IDENTIDAD.fundador}`} loading="lazy" />
+          </div>
+        )}
+        <p class="ficha-nombre">{IDENTIDAD.fundador}</p>
+        <dl>
+          <div><dt>Nació</dt><dd>{FUNDADOR.nacimiento}</dd></div>
+          <div><dt>Ciudad</dt><dd>{FUNDADOR.ciudad}</dd></div>
+          <div><dt>Padres</dt><dd>{FUNDADOR.padres}</dd></div>
+          <div><dt>Estudios</dt><dd>{FUNDADOR.estudios}</dd></div>
+        </dl>
+      </aside>
+
+      <div class="bio-texto reveal">
+        <h2>Biografía de nuestro fundador</h2>
+        <p>
+          Nuestro hermano {IDENTIDAD.fundador} nació el {FUNDADOR.nacimiento} en la ciudad de {FUNDADOR.ciudad}. Es hijo
+          de Hugo y Dora, padres de nacionalidad peruana, quienes forman parte de sus raíces y valores.
+        </p>
+        <p>
+          Es egresado de la Universidad Tecnológica del Perú (UTP), en la carrera de Administración de Negocios
+          Internacionales.
+        </p>
+        <p>
+          Movido por su fe y amor a Dios, Johan asumió el llamado de servir y evangelizar, dando origen a la comunidad
+          {IDENTIDAD.nombre}. A través de su perseverancia y compromiso, continúa guiando esta misión, reuniendo a nuevos
+          hermanos y fortaleciendo el camino espiritual de la comunidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cita">
+    <div class="container reveal">
+      <p class="cita-intro">
+        Hoy, {IDENTIDAD.nombre} sigue adelante con la esperanza de llevar la luz de Cristo a cada corazón, compartiendo
+        el amor de Dios, la fraternidad y el servicio a los demás.
+      </p>
+      <blockquote>
+        <p>“Ser luz de Cristo para el mundo, llevando su amor y esperanza a cada corazón.”</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container linea">
+      <h2>Misión por misión</h2>
+      <ol>
+        {LUGARES_MISION.map((m) => (
+          <li class="reveal">
+            <span class="l-anio">{m.anio}</span>
+            <div>
+              <h3>{m.lugar}</h3>
+              <p>{m.region}{m.proxima ? " · próxima misión" : ""}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a href="/contacto" class="btn btn-primary">Quiero sumarme</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .origen-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .origen-texto h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1.3rem; }
+  .origen-texto p { color: var(--muted); margin-bottom: 1rem; line-height: 1.75; }
+  .origen-texto strong { color: var(--burgundy); }
+  .fundadores { list-style: none; display: grid; border-top: 1px solid var(--border); }
+  .fundadores li { display: flex; flex-direction: column; gap: 0.15rem; padding: 1.2rem 0; border-bottom: 1px solid var(--border); transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .fundadores li:hover { padding-left: 0.6rem; }
+  .fundadores strong { display: block; font-size: 0.98rem; }
+  .fundadores small { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.05em; }
+  .fundador-principal { padding-bottom: 1.5rem !important; }
+  .fundador-principal strong { font-family: "Cinzel", Georgia, serif; font-size: clamp(1.3rem, 2.4vw, 1.7rem) !important; color: var(--burgundy); }
+  
+  .fundador-principal small { color: var(--burgundy); }
+
+  .bio { background: linear-gradient(160deg, var(--burgundy-dark) 0%, var(--burgundy) 100%); color: #f3e8da; }
+  .bio-grid { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .ficha { position: sticky; top: 110px; border-top: 1px solid rgba(231, 207, 160, 0.4); padding-top: 1.6rem; }
+  .ficha-retrato { width: 150px; height: 150px; margin: 0 auto 1.2rem; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold)); box-shadow: 0 0 0 6px rgba(231, 207, 160, 0.18); }
+  .ficha-retrato img { width: 100%; height: 100%; object-fit: cover; }
+  .ficha-nombre { font-family: "Cinzel", Georgia, serif; color: var(--gold-light); font-size: 1.25rem; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(231, 207, 160, 0.35); }
+  .ficha dl { display: grid; gap: 0.75rem; text-align: left; }
+  .ficha dl div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.6rem; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .ficha dt { color: var(--gold-light); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ficha dd { color: #fff; font-size: 0.9rem; }
+  .bio-texto h2 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-bottom: 1.5rem; }
+  .bio-texto p { color: #eadccb; line-height: 1.8; margin-bottom: 1.1rem; font-size: 1.02rem; }
+
+  .cita { background: var(--surface-alt); padding: clamp(4rem, 9vw, 6.5rem) 0; text-align: center; }
+  .cita-intro { max-width: 640px; margin: 0 auto 2rem; color: var(--muted); line-height: 1.75; }
+  .cita blockquote p { font-family: "Cinzel", Georgia, serif; font-size: clamp(1.35rem, 3vw, 2.1rem); line-height: 1.4; color: var(--burgundy); max-width: 820px; margin: 0 auto; }
+
+  .linea { max-width: 720px; }
+  .linea h2 { margin-bottom: 2rem; }
+  .linea ol { list-style: none; display: grid; gap: 1.4rem; margin-bottom: 2.5rem; border-left: 1px solid var(--border); padding-left: 1.5rem; }
+  .linea li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; position: relative; }
+  .linea li::before { content: ""; position: absolute; left: calc(-1.5rem - 5px); top: 0.55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  .l-anio { font-family: "Cinzel", serif; font-weight: 700; color: var(--burgundy); font-size: 1.2rem; }
+  .linea h3 { font-size: 1.1rem; }
+  .linea li p { color: var(--muted); font-size: 0.92rem; }
+
+  @media (max-width: 860px) {
+    .origen-grid, .bio-grid { grid-template-columns: 1fr; }
+    .ficha { position: static; max-width: 420px; margin: 0 auto; }
+  }
+
+</style>

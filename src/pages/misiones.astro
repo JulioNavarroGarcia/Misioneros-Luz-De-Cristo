@@ -1,0 +1,183 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PortadaMuro from "../components/PortadaMuro.astro";
+import { IDENTIDAD, LUGARES_MISION, MISIONES, POSTS_MISIONES, imagen } from "../data/misiones.js";
+
+const categorias = ["Todas", ...new Set(MISIONES.map((m) => m.categoria))];
+
+const contarFotos = (item) =>
+  POSTS_MISIONES.filter((p) => p.anio === item.anio && p.fechaPublicacion.startsWith(item.lugar)).reduce((t, p) => t + p.totalFotos, 0);
+const enlaceGaleria = (item) => {
+  const compartido = LUGARES_MISION.filter((l) => l.anio === item.anio).length > 1;
+  return `/galeria?anio=${item.anio}${compartido ? `&lugar=${encodeURIComponent(item.lugar)}` : ""}`;
+};
+---
+
+<Layout title="Nuestras misiones en el Perú | Misioneros Luz de Cristo" description="Las misiones año por año: Valle de Sondondo (Ayacucho), Bambamarca y Lanchez (Cajamarca), Huarochirí (Lima), Pampa Julián en Pichanaki (Junín), San Pedro del Zapote en Yurimaguas (Loreto) y San José (Piura).">
+  <PortadaMuro
+    titulo="Nuestras"
+    acento="misiones"
+    bajada={`${IDENTIDAD.mensajeCorazon} Conoce los lugares que hemos visitado y cómo servimos en cada comunidad del Perú.`}
+  />
+
+  <section class="section recorrido">
+    <div class="container">
+      <header class="encabezado reveal">
+        <h2>Lugares donde llevamos la luz</h2>
+        <p>
+          Cada año nos organizamos como misioneros laicos para llegar a comunidades de la sierra y la selva con campañas
+          solidarias y acompañamiento fraterno.
+        </p>
+      </header>
+
+      <ol class="ruta">
+        {LUGARES_MISION.map((item) => {
+          const cantFotos = contarFotos(item);
+          const esVideo = item.anio === "2024";
+          const enlace = item.proxima ? "/contacto" : esVideo ? "/galeria#videos-2024" : enlaceGaleria(item);
+          const textoEnlace = item.proxima
+            ? "Quiero ayudar en esta misión"
+            : esVideo
+              ? "Ver los videos"
+              : cantFotos
+                ? `Ver ${cantFotos} fotos`
+                : "Ver recuerdos";
+          return (
+            <li class:list={["parada reveal", { proxima: item.proxima }]}>
+              <span class="parada-anio">{item.anio}</span>
+              <div class="parada-lugar">
+                <h3>{item.lugar}</h3>
+                <span>{item.region}{item.proxima ? " · próxima misión" : ""}</span>
+              </div>
+              <p class="parada-nota">{item.nota}</p>
+              <a href={enlace} class="parada-link">{textoEnlace} <span aria-hidden="true">&rarr;</span></a>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section frentes">
+    <div class="container">
+      <header class="encabezado reveal">
+        <h2>Cómo servimos</h2>
+        <p>Así organizamos cada campaña navideña, la evangelización y la convocatoria de voluntarios.</p>
+      </header>
+
+      <div class="pestanas" role="group" aria-label="Filtrar por área de servicio">
+        {categorias.map((cat, idx) => (
+          <button type="button" class:list={["filter-pill", { active: idx === 0 }]} data-cat={cat}>{cat}</button>
+        ))}
+      </div>
+
+      <div class="obras" id="missionsGrid">
+        {MISIONES.map((mision) => (
+          <article class="m-card obra reveal" data-category={mision.categoria}>
+            <figure class="obra-foto">
+              <img {...imagen(mision.imagen)} sizes="(max-width: 900px) 92vw, 46vw" alt={mision.titulo} loading="lazy" decoding="async" />
+            </figure>
+            <div class="obra-texto">
+              <p class="obra-meta">{mision.categoria} · {mision.ubicacion} · {mision.frecuencia}</p>
+              <h3>{mision.titulo}</h3>
+              <p>{mision.resumen}</p>
+              <details>
+                <summary>Leer más sobre esta obra</summary>
+                <p>{mision.descripcion}</p>
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sumate">
+    <div class="container sumate-inner reveal">
+      <h2>¿Nos acompañas en la <span>próxima misión</span>?</h2>
+      <p>
+        Puedes sumarte como voluntario, apoyar con regalos para niños o compartir nuestra obra para llegar a más
+        comunidades del Perú.
+      </p>
+      <div class="sumate-acciones">
+        <a href="/contacto" class="btn btn-gold">Súmate</a>
+        <a href="/galeria" class="sumate-link">Ver galería <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .encabezado { max-width: 720px; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .encabezado h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); margin-bottom: 1rem; }
+  .encabezado p { color: var(--muted); line-height: 1.75; font-size: 1.02rem; }
+
+  .ruta { list-style: none; border-top: 1px solid var(--border); }
+  .parada { display: grid; grid-template-columns: 7.5rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: clamp(1rem, 3vw, 2.5rem); align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--border); transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .parada:hover { padding-left: 0.8rem; }
+  .parada-anio { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1; color: var(--burgundy); }
+  .parada-lugar h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .parada-lugar span { color: var(--muted); font-size: 0.9rem; }
+  .parada-nota { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .parada-link { color: var(--burgundy); font-weight: 600; font-size: 0.92rem; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+  .parada.proxima .parada-anio { color: var(--gold); }
+
+  .frentes { background: var(--surface-alt); }
+  .pestanas { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--border); }
+  .filter-pill { background: none; border: 0; padding: 0.8rem 0; margin-bottom: -1px; font: inherit; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease; }
+  .filter-pill:hover { color: var(--burgundy); }
+  .filter-pill.active { color: var(--burgundy); border-bottom-color: var(--gold); }
+
+  .obras { display: grid; gap: clamp(3rem, 7vw, 5rem); }
+  .obra { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.8rem, 5vw, 4rem); align-items: center; }
+  .obra[hidden] { display: none; }
+  .obra:nth-child(even) .obra-foto { order: 2; }
+  .obra-foto { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+  .obra-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .obra:hover .obra-foto img { transform: scale(1.04); }
+  .obra-meta { color: var(--burgundy); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; }
+  .obra-texto h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1rem; }
+  .obra-texto > p:not(.obra-meta) { color: var(--muted); line-height: 1.75; margin-bottom: 1.1rem; }
+  .obra-texto details summary { cursor: pointer; color: var(--burgundy); font-weight: 600; font-size: 0.92rem; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; list-style: none; }
+  .obra-texto details summary::-webkit-details-marker { display: none; }
+  .obra-texto details p { color: var(--muted); line-height: 1.75; margin-top: 0.9rem; }
+
+  .sumate { background: var(--burgundy-dark); color: #f3e8da; padding: clamp(4.5rem, 10vw, 7rem) 0; }
+  .sumate-inner { max-width: 760px; }
+  .sumate h2 { color: #fff; font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.2; margin-bottom: 1.2rem; }
+  .sumate h2 span { color: var(--gold-light); }
+  .sumate p { color: #e4d8c9; line-height: 1.75; margin-bottom: 2rem; max-width: 600px; }
+  .sumate-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
+  .sumate-link { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+
+  @media (max-width: 900px) {
+    .parada { grid-template-columns: 5.5rem 1fr; row-gap: 0.6rem; }
+    .parada-nota, .parada-link { grid-column: 2; }
+    .obra { grid-template-columns: 1fr; }
+    .obra:nth-child(even) .obra-foto { order: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .parada { grid-template-columns: 1fr; }
+    .parada-nota, .parada-link { grid-column: 1; }
+    .parada:hover { padding-left: 0; }
+  }
+</style>
+
+<script>
+  const botones = document.querySelectorAll(".filter-pill");
+  const obras = document.querySelectorAll("#missionsGrid .m-card");
+
+  botones.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      botones.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const elegida = btn.getAttribute("data-cat");
+      obras.forEach((obra) => {
+        if (obra instanceof HTMLElement) {
+          obra.hidden = !(elegida === "Todas" || obra.getAttribute("data-category") === elegida);
+        }
+      });
+    });
+  });
+</script>

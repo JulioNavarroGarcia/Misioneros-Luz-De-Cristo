@@ -1,0 +1,149 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import CrossCursor from "../components/CrossCursor.astro";
+import { LOGO_URL, IDENTIDAD, EMAIL_CONTACTO, REDES_SOCIALES, LUGARES_MISION } from "../data/misiones.js";
+
+const {
+  title = `${IDENTIDAD.nombre} | Desde 2012`,
+  description = "Misioneros laicos católicos llevando amor, esperanza, campañas navideñas solidarias y la luz de Cristo cada año desde el 2012 en el Perú.",
+  image = "/og-banner.jpg",
+} = Astro.props;
+const LATINO = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD";
+const LATINO_EXT = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF";
+const fuentes = [
+  { familia: "Cinzel", pesos: "600 700", rango: LATINO_EXT, url: "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt7-GT7LEc.woff2" },
+  { familia: "Cinzel", pesos: "600 700", rango: LATINO, url: "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2", principal: true },
+  { familia: "Inter", pesos: "400 700", rango: LATINO_EXT, url: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2" },
+  { familia: "Inter", pesos: "400 700", rango: LATINO, url: "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2", principal: true },
+];
+const cssFuentes = fuentes
+  .map((f) => `@font-face{font-family:"${f.familia}";font-style:normal;font-weight:${f.pesos};font-display:swap;src:url(${f.url}) format("woff2");unicode-range:${f.rango}}`)
+  .join("");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const sitio = Astro.site?.href ?? "/";
+const paginas = { "/historia": "Historia", "/misiones": "Misiones", "/galeria": "Galería", "/contacto": "Contacto" };
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const migas = [{ name: "Inicio", item: sitio }];
+if (paginas[ruta]) migas.push({ name: paginas[ruta], item: canonical.href });
+const organizacion = {
+  "@type": "NGO",
+  "@id": `${sitio}#organizacion`,
+  name: IDENTIDAD.nombre,
+  url: sitio,
+  logo: new URL(LOGO_URL, Astro.site).href,
+  image: ogImage.href,
+  description: "Misioneros laicos católicos del Perú que cada año llevan campañas navideñas solidarias, regalos, víveres y catequesis a comunidades necesitadas.",
+  foundingDate: "2012-12-15",
+  founder: { "@type": "Person", name: IDENTIDAD.fundador },
+  foundingLocation: { "@type": "Place", name: "Villa El Salvador, Lima, Perú" },
+  address: { "@type": "PostalAddress", addressLocality: "Villa El Salvador", addressRegion: "Lima", addressCountry: "PE" },
+  geo: { "@type": "GeoCoordinates", latitude: -12.2136, longitude: -76.9389 },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=Villa%20El%20Salvador%2C%20Lima%2C%20Per%C3%BA",
+  email: EMAIL_CONTACTO,
+  contactPoint: { "@type": "ContactPoint", email: EMAIL_CONTACTO, contactType: "voluntariado y donaciones", availableLanguage: "es" },
+  areaServed: [
+    { "@type": "Country", name: "Perú" },
+    ...LUGARES_MISION.map((l) => ({ "@type": "Place", name: `${l.lugar}, ${l.region.replaceAll(" · ", ", ")}, Perú` })),
+  ],
+  knowsAbout: ["campañas navideñas solidarias", "voluntariado católico", "misiones laicas", "donaciones de juguetes y víveres"],
+  sameAs: REDES_SOCIALES.map((r) => r.url),
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizacion,
+    { "@type": "WebSite", "@id": `${sitio}#sitio`, url: sitio, name: IDENTIDAD.nombre, inLanguage: "es-PE", publisher: { "@id": `${sitio}#organizacion` } },
+    {
+      "@type": "WebPage",
+      url: canonical.href,
+      name: title,
+      description,
+      inLanguage: "es-PE",
+      isPartOf: { "@id": `${sitio}#sitio` },
+      about: { "@id": `${sitio}#organizacion` },
+      breadcrumb: { "@type": "BreadcrumbList", itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, ...m })) },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="César Navarro · bysofto.com" />
+    <meta name="geo.region" content="PE-LIM" />
+    <meta name="geo.placename" content="Villa El Salvador, Lima, Perú" />
+    <meta name="geo.position" content="-12.2136;-76.9389" />
+    <meta name="ICBM" content="-12.2136, -76.9389" />
+    <meta name="theme-color" content="#3b0a14" />
+    <link rel="apple-touch-icon" href={LOGO_URL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={IDENTIDAD.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${IDENTIDAD.nombre}: campañas navideñas solidarias en el Perú`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {fuentes.filter((f) => f.principal).map((f) => <link rel="preload" as="font" type="font/woff2" href={f.url} crossorigin />)}
+    <style is:inline set:html={cssFuentes}></style>
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  </head>
+  <body>
+    <CrossCursor />
+    <Navbar />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      const pausador = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.firstElementChild?.classList.toggle("en-pausa", !entry.isIntersecting);
+          });
+        },
+        { rootMargin: "120px 0px" }
+      );
+
+      document
+        .querySelectorAll(".hero-marquee, .portada-fila, .fb-row, .social-marquee")
+        .forEach((el) => pausador.observe(el));
+    </script>
+  </body>
+</html>

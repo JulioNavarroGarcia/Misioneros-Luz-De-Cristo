@@ -1,0 +1,126 @@
+<div class="cross-cursor-layer" id="crossCursorLayer" aria-hidden="true">
+  <div class="cursor-cross" id="cursorCross">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M14 2.5V25.5M6.5 10.5H21.5"
+        stroke="#22050b"
+        stroke-width="4.4"
+        stroke-linecap="round"
+      />
+      <path
+        d="M14 2.5V25.5M6.5 10.5H21.5"
+        stroke="#e7cfa0"
+        stroke-width="2.1"
+        stroke-linecap="round"
+      />
+      <circle cx="14" cy="10.5" r="1.4" fill="#fff7e6" />
+    </svg>
+  </div>
+</div>
+
+<style is:global>
+  @media (hover: hover) and (pointer: fine) {
+    body.has-cross-cursor,
+    body.has-cross-cursor a,
+    body.has-cross-cursor button,
+    body.has-cross-cursor summary,
+    body.has-cross-cursor [role="button"] {
+      cursor: none !important;
+    }
+  }
+</style>
+
+<style>
+  .cross-cursor-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cross-cursor-layer.is-active {
+      display: block;
+    }
+  }
+
+  .cursor-cross {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+  }
+
+  .cross-cursor-layer.is-visible .cursor-cross {
+    opacity: 1;
+  }
+
+  .cursor-cross {
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    margin-top: -10px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    transition: opacity 0.2s ease;
+  }
+
+  .cursor-cross svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cross-cursor-layer.is-hover .cursor-cross svg {
+    transform: scale(1.16);
+  }
+
+  .cross-cursor-layer.is-down .cursor-cross svg {
+    transform: scale(0.88);
+  }
+
+</style>
+
+<script>
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const layer = document.getElementById("crossCursorLayer");
+  const cross = document.getElementById("cursorCross");
+
+  if (isFinePointer && layer && cross) {
+    let started = false;
+
+    const interactiveSelector =
+      'a, button, summary, input, textarea, select, [role="button"], .fb-card, .orbit-photo';
+
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        cross.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+
+        if (!started) {
+          started = true;
+          document.body.classList.add("has-cross-cursor");
+          layer.classList.add("is-active", "is-visible");
+        } else {
+          layer.classList.add("is-visible");
+        }
+
+        const target = e.target;
+        const hoveringInteractive =
+          target instanceof Element && Boolean(target.closest(interactiveSelector));
+        layer.classList.toggle("is-hover", hoveringInteractive);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      layer.classList.remove("is-visible");
+    });
+
+    window.addEventListener("mousedown", () => layer.classList.add("is-down"));
+    window.addEventListener("mouseup", () => layer.classList.remove("is-down"));
+  }
+</script>
